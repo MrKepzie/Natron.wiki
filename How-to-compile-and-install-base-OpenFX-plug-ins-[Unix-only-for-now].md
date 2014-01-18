@@ -42,20 +42,20 @@ and give your user account all the access rights to that directory so you don't 
 
 Now in your shell, cd to the location where you cloned the sources and type the following commands:
 
-bits=64
-if [ `uname -s` = "Darwin" ]; then
-  macosx=`uname -r | sed 's|\([0-9][0-9]*\)\.[0-9][0-9]*\.[0-9][0-9]*|\1|'`
-  case "$macosx" in
-  [1-8])
-    bits=32
-    ;;
-  9|10)
-    bits=Universal
-    ;;
-   esac;
-  echo "Building for architecture $bits"
-fi
-ofx=/Library/OFX
+    bits=64
+    if [ `uname -s` = "Darwin" ]; then
+      macosx=`uname -r | sed 's|\([0-9][0-9]*\)\.[0-9][0-9]*\.[0-9][0-9]*|\1|'`
+      case "$macosx" in
+      [1-8])
+        bits=32
+        ;;
+      9|10)
+        bits=Universal
+        ;;
+       esac;
+      echo "Building for architecture $bits"
+    fi
+    ofx=/Library/OFX
 
 cd openfx
 git pull
@@ -255,4 +255,3 @@ mkdir -p $ofx/Plugins.disabled/io
 mv */*-${bits}-release/*.ofx.bundle $ofx/Plugins.disabled/io
 rm -rf */*-${bits}-release */*-${bits}-debug
 cd ..
-
