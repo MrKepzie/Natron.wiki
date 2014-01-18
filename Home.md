@@ -1,1 +1,1 @@
-Welcome to the Natron wiki!
+This place gathers tutorials and blogs regarding development and installation of Natron. You can see the list of all pages in the Pages tab.
