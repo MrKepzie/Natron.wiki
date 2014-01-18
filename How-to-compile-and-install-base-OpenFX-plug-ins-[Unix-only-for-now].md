@@ -25,11 +25,11 @@ Or you can find commercial plug-ins around the web:
 
 Checkout the sources
 ---------------------
-git clone https://github.com/devernay/openfx.git
-git clone https://github.com/devernay/openfx-yadif.git
-git clone https://github.com/devernay/openfx-opencv.git
-git clone https://github.com/MrKepzie/openfx-io.git
-for i in openfx*; do (echo $i;cd $i; git submodule foreach git pull origin master); done
+    $ git clone https://github.com/devernay/openfx.git
+    $ git clone https://github.com/devernay/openfx-yadif.git
+    $ git clone https://github.com/devernay/openfx-opencv.git
+    $ git clone https://github.com/MrKepzie/openfx-io.git
+    $ for i in openfx*; do (echo $i;cd $i; git submodule foreach git pull origin master); done
 
 Compiling on OSX 32/64 bits
 ---------------------------------------
@@ -255,5 +255,4 @@ mkdir -p $ofx/Plugins.disabled/io
 mv */*-${bits}-release/*.ofx.bundle $ofx/Plugins.disabled/io
 rm -rf */*-${bits}-release */*-${bits}-debug
 cd ..
-
 
