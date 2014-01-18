@@ -57,104 +57,104 @@ Now in your shell, cd to the location where you cloned the sources and type the 
     fi
     ofx=/Library/OFX
 
-cd openfx
-git pull
-cd Examples
-rm -rf */*-${bits}-release */*-${bits}-debug
-rm */*.o
-make BITS=$bits
-rm -rf $ofx/Plugins/Examples.debug
-mkdir -p $ofx/Plugins/Examples.debug
-mv */*-${bits}-debug/*.ofx.bundle $ofx/Plugins/Examples.debug
-rm */*.o
-make BITS=$bits DEBUGFLAG=-O3
-rm -rf $ofx/Plugins.disabled/Examples
-mkdir -p $ofx/Plugins.disabled/Examples
-mv */*-${bits}-release/*.ofx.bundle $ofx/Plugins.disabled/Examples
-rm -rf */*-${bits}-release */*-${bits}-debug
+	cd openfx
+	git pull
+	cd Examples
+	rm -rf */*-${bits}-release */*-${bits}-debug
+	rm */*.o
+	make BITS=$bits
+	rm -rf $ofx/Plugins/Examples.debug
+	mkdir -p $ofx/Plugins/Examples.debug
+	mv */*-${bits}-debug/*.ofx.bundle $ofx/Plugins/Examples.debug
+	rm */*.o
+	make BITS=$bits DEBUGFLAG=-O3
+	rm -rf $ofx/Plugins.disabled/Examples
+	mkdir -p $ofx/Plugins.disabled/Examples
+	mv */*-${bits}-release/*.ofx.bundle $ofx/Plugins.disabled/Examples
+	rm -rf */*-${bits}-release */*-${bits}-debug
 
-cd ../Support/Plugins
-rm -rf */*-${bits}-release */*-${bits}-debug
- rm */*.o
-make BITS=$bits
-rm -rf $ofx/Plugins/Support.debug
-mkdir -p $ofx/Plugins/Support.debug
-mv */*-${bits}-debug/*.ofx.bundle $ofx/Plugins/Support.debug
-rm */*.o
-make BITS=$bits DEBUGFLAG=-O3
-rm -rf $ofx/Plugins.disabled/Support
-mkdir -p $ofx/Plugins.disabled/Support
-mv */*-${bits}-release/*.ofx.bundle $ofx/Plugins.disabled/Support
-rm -rf */*-${bits}-release */*-${bits}-debug
+	cd ../Support/Plugins
+	rm -rf */*-${bits}-release */*-${bits}-debug
+	 rm */*.o
+	make BITS=$bits
+	rm -rf $ofx/Plugins/Support.debug
+	mkdir -p $ofx/Plugins/Support.debug
+	mv */*-${bits}-debug/*.ofx.bundle $ofx/Plugins/Support.debug
+	rm */*.o
+	make BITS=$bits DEBUGFLAG=-O3
+	rm -rf $ofx/Plugins.disabled/Support
+	mkdir -p $ofx/Plugins.disabled/Support
+	mv */*-${bits}-release/*.ofx.bundle $ofx/Plugins.disabled/Support
+	rm -rf */*-${bits}-release */*-${bits}-debug
 
-cd ../PropTester
-rm -rf *-${bits}-release *-${bits}-debug
- rm *.o
-make BITS=$bits
-rm -rf $ofx/Plugins/PropTester.debug
-mkdir -p $ofx/Plugins/PropTester.debug
-mv *-${bits}-debug/*.ofx.bundle $ofx/Plugins/PropTester.debug
-rm *.o
-make BITS=$bits DEBUGFLAG=-O3
-rm -rf $ofx/Plugins.disabled/PropTester
-mkdir -p $ofx/Plugins.disabled/PropTester
-mv *-${bits}-release/*.ofx.bundle $ofx/Plugins.disabled/PropTester
-rm -rf *-${bits}-release *-${bits}-debug
+	cd ../PropTester
+	rm -rf *-${bits}-release *-${bits}-debug
+	 rm *.o
+	make BITS=$bits
+	rm -rf $ofx/Plugins/PropTester.debug
+	mkdir -p $ofx/Plugins/PropTester.debug
+	mv *-${bits}-debug/*.ofx.bundle $ofx/Plugins/PropTester.debug
+	rm *.o
+	make BITS=$bits DEBUGFLAG=-O3
+	rm -rf $ofx/Plugins.disabled/PropTester
+	mkdir -p $ofx/Plugins.disabled/PropTester
+	mv *-${bits}-release/*.ofx.bundle $ofx/Plugins.disabled/PropTester
+	rm -rf *-${bits}-release *-${bits}-debug
 
-cd ../../..
+	cd ../../..
 
 
 
-cd openfx-yadif
-git pull
-git submodule update -i;git submodule foreach git pull origin master
-rm -rf *-${bits}-release *-${bits}-debug
-rm *.o
-make BITS=$bits
-rm -rf $ofx/Plugins/yadif.debug
-mkdir -p $ofx/Plugins/yadif.debug
-mv *-${bits}-debug/*.ofx.bundle $ofx/Plugins/yadif.debug
-rm *.o
-make BITS=$bits DEBUGFLAG=-O3
-rm -rf $ofx/Plugins.disabled/yadif
-mkdir -p $ofx/Plugins.disabled/yadif
-mv *-${bits}-release/*.ofx.bundle $ofx/Plugins.disabled/yadif
-rm -rf *-${bits}-release *-${bits}-debug
-cd ..
+	cd openfx-yadif
+	git pull
+	git submodule update -i;git submodule foreach git pull origin master
+	rm -rf *-${bits}-release *-${bits}-debug
+	rm *.o
+	make BITS=$bits
+	rm -rf $ofx/Plugins/yadif.debug
+	mkdir -p $ofx/Plugins/yadif.debug
+	mv *-${bits}-debug/*.ofx.bundle $ofx/Plugins/yadif.debug
+	rm *.o
+	make BITS=$bits DEBUGFLAG=-O3
+	rm -rf $ofx/Plugins.disabled/yadif
+	mkdir -p $ofx/Plugins.disabled/yadif
+	mv *-${bits}-release/*.ofx.bundle $ofx/Plugins.disabled/yadif
+	rm -rf *-${bits}-release *-${bits}-debug
+	cd ..
 
-cd openfx-opencv
-git pull
-git submodule update -i;git submodule foreach git pull origin master
-cd opencv2fx
-rm -rf */*-${bits}-release */*-${bits}-debug
- rm */*.o
-make BITS=$bits
-rm -rf $ofx/Plugins/opencv2fx.debug
-mkdir -p $ofx/Plugins/opencv2fx.debug
-mv */*-${bits}-debug/*.ofx.bundle $ofx/Plugins/opencv2fx.debug
-rm */*.o
-make BITS=$bits DEBUGFLAG=-O3
-rm -rf $ofx/Plugins.disabled/opencv2fx
-mkdir -p $ofx/Plugins.disabled/opencv2fx
-mv */*-${bits}-release/*.ofx.bundle $ofx/Plugins.disabled/opencv2fx
-rm -rf */*-${bits}-release */*-${bits}-debug
-cd ../..
+	cd openfx-opencv
+	git pull
+	git submodule update -i;git submodule foreach git pull origin master
+	cd opencv2fx
+	rm -rf */*-${bits}-release */*-${bits}-debug
+	 rm */*.o
+	make BITS=$bits
+	rm -rf $ofx/Plugins/opencv2fx.debug
+	mkdir -p $ofx/Plugins/opencv2fx.debug
+	mv */*-${bits}-debug/*.ofx.bundle $ofx/Plugins/opencv2fx.debug
+	rm */*.o
+	make BITS=$bits DEBUGFLAG=-O3
+	rm -rf $ofx/Plugins.disabled/opencv2fx
+	mkdir -p $ofx/Plugins.disabled/opencv2fx
+	mv */*-${bits}-release/*.ofx.bundle $ofx/Plugins.disabled/opencv2fx
+	rm -rf */*-${bits}-release */*-${bits}-debug
+	cd ../..
 
-cd openfx-io
-git pull
-git submodule update -i;git submodule foreach git pull origin master
-rm *.o */*.o
-make BITS=$bits
-rm -rf $ofx/Plugins/io.debug
-mkdir -p $ofx/Plugins/io.debug
-mv */*-${bits}-debug/*.ofx.bundle $ofx/Plugins/io.debug
-rm *.o */*.o
-make BITS=$bits DEBUGFLAG=-O3
-rm -rf $ofx/Plugins.disabled/io
-mkdir -p $ofx/Plugins.disabled/io
-mv */*-${bits}-release/*.ofx.bundle $ofx/Plugins.disabled/io
-rm -rf */*-${bits}-release */*-${bits}-debug
-cd ..
+	cd openfx-io
+	git pull
+	git submodule update -i;git submodule foreach git pull origin master
+	rm *.o */*.o
+	make BITS=$bits
+	rm -rf $ofx/Plugins/io.debug
+	mkdir -p $ofx/Plugins/io.debug
+	mv */*-${bits}-debug/*.ofx.bundle $ofx/Plugins/io.debug
+	rm *.o */*.o
+	make BITS=$bits DEBUGFLAG=-O3
+	rm -rf $ofx/Plugins.disabled/io
+	mkdir -p $ofx/Plugins.disabled/io
+	mv */*-${bits}-release/*.ofx.bundle $ofx/Plugins.disabled/io
+	rm -rf */*-${bits}-release */*-${bits}-debug
+	cd ..
 
 Compiling on Linux 32/64 bits
 ---------------------------------------
@@ -169,89 +169,89 @@ Now in your shell, cd to the location where you cloned the sources and type the 
 
 Replace bits=64 by bits=32 if you want to compile for 32 bits.
 
-bits=64
-ofx=/usr/OFX
+	bits=64
+	ofx=/usr/OFX
 
-cd openfx
-git pull
-cd Examples
-rm -rf */*-${bits}-release */*-${bits}-debug
- rm */*.o
-make BITS=$bits
-mkdir -p $ofx/Plugins/Examples.debug
-mv */*-${bits}-debug/*.ofx.bundle $ofx/Plugins/Examples.debug
-rm */*.o
-make BITS=$bits DEBUGFLAG=-O3
-mkdir -p $ofx/Plugins.disabled/Examples
-mv */*-${bits}-release/*.ofx.bundle $ofx/Plugins.disabled/Examples
-rm -rf */*-${bits}-release */*-${bits}-debug
+	cd openfx
+	git pull
+	cd Examples
+	rm -rf */*-${bits}-release */*-${bits}-debug
+	 rm */*.o
+	make BITS=$bits
+	mkdir -p $ofx/Plugins/Examples.debug
+	mv */*-${bits}-debug/*.ofx.bundle $ofx/Plugins/Examples.debug
+	rm */*.o
+	make BITS=$bits DEBUGFLAG=-O3
+	mkdir -p $ofx/Plugins.disabled/Examples
+	mv */*-${bits}-release/*.ofx.bundle $ofx/Plugins.disabled/Examples
+	rm -rf */*-${bits}-release */*-${bits}-debug
 
-cd ../Support/Plugins
-rm -rf */*-${bits}-release */*-${bits}-debug
- rm */*.o
-make BITS=$bits
-mkdir -p $ofx/Plugins/Support.debug
-mv */*-${bits}-debug/*.ofx.bundle $ofx/Plugins/Support.debug
-rm */*.o
-make BITS=$bits DEBUGFLAG=-O3
-mkdir -p $ofx/Plugins.disabled/Support
-mv */*-${bits}-release/*.ofx.bundle $ofx/Plugins.disabled/Support
-rm -rf */*-${bits}-release */*-${bits}-debug
+	cd ../Support/Plugins
+	rm -rf */*-${bits}-release */*-${bits}-debug
+	 rm */*.o
+	make BITS=$bits
+	mkdir -p $ofx/Plugins/Support.debug
+	mv */*-${bits}-debug/*.ofx.bundle $ofx/Plugins/Support.debug
+	rm */*.o
+	make BITS=$bits DEBUGFLAG=-O3
+	mkdir -p $ofx/Plugins.disabled/Support
+	mv */*-${bits}-release/*.ofx.bundle $ofx/Plugins.disabled/Support
+	rm -rf */*-${bits}-release */*-${bits}-debug
 
-cd ../PropTester
-rm -rf *-${bits}-release *-${bits}-debug
-rm *.o
-make BITS=$bits
-mkdir -p $ofx/Plugins/PropTester.debug
-mv *-${bits}-debug/*.ofx.bundle $ofx/Plugins/PropTester.debug
-rm *.o
-make BITS=$bits DEBUGFLAG=-O3
-mkdir -p $ofx/Plugins.disabled/PropTester
-mv *-${bits}-release/*.ofx.bundle $ofx/Plugins.disabled/PropTester
-rm -rf *-${bits}-release *-${bits}-debug
+	cd ../PropTester
+	rm -rf *-${bits}-release *-${bits}-debug
+	rm *.o
+	make BITS=$bits
+	mkdir -p $ofx/Plugins/PropTester.debug
+	mv *-${bits}-debug/*.ofx.bundle $ofx/Plugins/PropTester.debug
+	rm *.o
+	make BITS=$bits DEBUGFLAG=-O3
+	mkdir -p $ofx/Plugins.disabled/PropTester
+	mv *-${bits}-release/*.ofx.bundle $ofx/Plugins.disabled/PropTester
+	rm -rf *-${bits}-release *-${bits}-debug
 
-cd ../../..
+	cd ../../..
 
-cd openfx-yadif
-git pull
-git submodule update -i;git submodule foreach git pull origin master
-rm -rf *-${bits}-release *-${bits}-debug
-rm *.o
-make BITS=$bits
-mkdir -p $ofx/Plugins/yadif.debug
-mv *-${bits}-debug/*.ofx.bundle $ofx/Plugins/yadif.debug
-rm *.o
-make BITS=$bits DEBUGFLAG=-O3
-mkdir -p $ofx/Plugins.disabled/yadif
-mv *-${bits}-release/*.ofx.bundle $ofx/Plugins.disabled/yadif
-rm -rf *-${bits}-release *-${bits}-debug
-cd ..
+	cd openfx-yadif
+	git pull
+	git submodule update -i;git submodule foreach git pull origin master
+	rm -rf *-${bits}-release *-${bits}-debug
+	rm *.o
+	make BITS=$bits
+	mkdir -p $ofx/Plugins/yadif.debug
+	mv *-${bits}-debug/*.ofx.bundle $ofx/Plugins/yadif.debug
+	rm *.o
+	make BITS=$bits DEBUGFLAG=-O3
+	mkdir -p $ofx/Plugins.disabled/yadif
+	mv *-${bits}-release/*.ofx.bundle $ofx/Plugins.disabled/yadif
+	rm -rf *-${bits}-release *-${bits}-debug
+	cd ..
 
-cd openfx-opencv
-git pull
-git submodule update -i;git submodule foreach git pull origin master
-cd opencv2fx
-rm -rf */*-${bits}-release */*-${bits}-debug
-rm */*.o
-make BITS=$bits
-mkdir -p $ofx/Plugins/opencv2fx.debug
-mv */*-${bits}-debug/*.ofx.bundle $ofx/Plugins/opencv2fx.debug
-rm */*.o
-make BITS=$bits DEBUGFLAG=-O3
-mkdir -p $ofx/Plugins.disabled/opencv2fx
-mv */*-${bits}-release/*.ofx.bundle $ofx/Plugins.disabled/opencv2fx
-rm -rf */*-${bits}-release */*-${bits}-debug
- cd ../..
+	cd openfx-opencv
+	git pull
+	git submodule update -i;git submodule foreach git pull origin master
+	cd opencv2fx
+	rm -rf */*-${bits}-release */*-${bits}-debug
+	rm */*.o
+	make BITS=$bits
+	mkdir -p $ofx/Plugins/opencv2fx.debug
+	mv */*-${bits}-debug/*.ofx.bundle $ofx/Plugins/opencv2fx.debug
+	rm */*.o
+	make BITS=$bits DEBUGFLAG=-O3
+	mkdir -p $ofx/Plugins.disabled/opencv2fx
+	mv */*-${bits}-release/*.ofx.bundle $ofx/Plugins.disabled/opencv2fx
+	rm -rf */*-${bits}-release */*-${bits}-debug
+	 cd ../..
 
-cd openfx-io
-git pull
-git submodule update -i;git submodule foreach git pull origin master
-make BITS=$bits
-mkdir -p $ofx/Plugins/io.debug
-mv */*-${bits}-debug/*.ofx.bundle $ofx/Plugins/io.debug
-rm */*.o
-make BITS=$bits DEBUGFLAG=-O3
-mkdir -p $ofx/Plugins.disabled/io
-mv */*-${bits}-release/*.ofx.bundle $ofx/Plugins.disabled/io
-rm -rf */*-${bits}-release */*-${bits}-debug
-cd ..
+	cd openfx-io
+	git pull
+	git submodule update -i;git submodule foreach git pull origin master
+	make BITS=$bits
+	mkdir -p $ofx/Plugins/io.debug
+	mv */*-${bits}-debug/*.ofx.bundle $ofx/Plugins/io.debug
+	rm */*.o
+	make BITS=$bits DEBUGFLAG=-O3
+	mkdir -p $ofx/Plugins.disabled/io
+	mv */*-${bits}-release/*.ofx.bundle $ofx/Plugins.disabled/io
+	rm -rf */*-${bits}-release */*-${bits}-debug
+	cd ..
