@@ -1,13 +1,19 @@
 Compiling OpenColorIO
 ---------------------
 
-- pre-req: 
+### Pre-req
+
 * Visual studio 2008/2010/2012 installed. Other versions have not been tested.
-*[git](http://git-scm.com/downloads).
-*[cmake](http://www.cmake.org/cmake/resources/software.html)
-*[patch](http://sourceforge.net/projects/gnuwin32/files/patch/2.5.9-7/patch-2.5.9-7-bin.zip/download?use_mirror=freefr&download=)
-*[dos2unix](http://sourceforge.net/projects/dos2unix/)
-*[boost](http://www.boost.org/users/download/)
+
+* [git](http://git-scm.com/downloads).
+
+* [cmake](http://www.cmake.org/cmake/resources/software.html)
+
+* [patch](http://sourceforge.net/projects/gnuwin32/files/patch/2.5.9-7/patch-2.5.9-7-bin.zip/download?use_mirror=freefr&download=)
+
+* [dos2unix](http://sourceforge.net/projects/dos2unix/)
+
+* [boost](http://www.boost.org/users/download/)
 
 All these tools should be in your Path environment variable so you can use them from the command line. To edit the path environment variable you need to go to:
 Start->Controls panel->System and security->System->Advanced System Settings (on the left dock)--> go to the "Advanced" tab --> click "Environment Variables"--> in the "System variables" table, locate the "Path" variable and click edit. At the end of
@@ -40,9 +46,13 @@ In your command line type :
 #Compiling OpenColorIO.sln.
 
 Open OpenColorIO\build\export\OpenColorABI.h and edit the line
-	#define OCIO_USE_BOOST_PTR 0
+
+        #define OCIO_USE_BOOST_PTR 0
+
 So it becomes
+
 	#define OCIO_USE_BOOST_PTR 1
+
 Save & close.
 
 Open OpenColorIO.sln under OpenColorIO\build\
