@@ -1,5 +1,3 @@
-Compiling OpenColorIO
----------------------
 
 ### Pre-req
 
