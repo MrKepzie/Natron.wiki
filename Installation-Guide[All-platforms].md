@@ -33,13 +33,22 @@ Nevertheless you can still find open-source or commercial OpenFX plug-ins, here 
 Installing on MacOSX<a id = "MacOSX"></a>
 ------------------------------
 
+We provide Natron binaries for MacOSX 10.6 (Snow Leopard) or greater, 32 and 64 bits. 
+We also provide binaries for the basic OpenFX plug-ins:
+
+- (link to openfx plugins binaries)
 
 Installing on Windows<a id = "Windows"></a>
 ------------------------------
 
+We only provide a zip package for windows. Unzip and double-click on Natron.exe to start the program.
+Currently we only compiled the app in 32 bits, meaning the memory consumption is limited to 4GB of RAM. We're looking for people willing to build Natron for windows in 64 bits. We're also looking for people willing to create an installer for the end-user, if possible using http://qt-project.org/wiki/Qt-Installer-Framework.
 
 Installing on Linux platforms<a id = "Linux"></a>
 ------------------------------
 
+Currently we do not provide binaries for linux distributions. Natron is really easy to compile. Just follow the [instructions](https://github.com/MrKepzie/Natron/blob/master/INSTALL_LINUX.txt).
+Same thing applies for all open-source OpenFX plug-ins. Just compile them from their respective repositories.
 
+We're looking for people willing to create packages of Natron and some basic open-source OpenFX plug-ins on any Linux distribution. Please contact-us on [Natron's forum](https://groups.google.com/forum/?hl=en#!forum/natron-vfx) if you plan on doing so.
 
