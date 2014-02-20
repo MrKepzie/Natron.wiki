@@ -51,7 +51,8 @@ Installing on Linux platforms<a id = "Linux"></a>
 ------------------------------
 
 Currently we do not provide binaries for linux distributions. Natron is really easy to compile. Just follow the [instructions](https://github.com/MrKepzie/Natron/blob/master/INSTALL_LINUX.txt).
+In order to read and write images you need to compile the openfx-io plug-ins which can be found [here](https://github.com/MrKepzie/openfx-io). Follow the instructions in the README of that repository. 
+
 Same thing applies for all open-source OpenFX plug-ins. Just compile them from their respective repositories.
 
 We're looking for people willing to create packages of Natron and some basic open-source OpenFX plug-ins on any Linux distribution. Please contact-us on [Natron's forum](https://groups.google.com/forum/?hl=en#!forum/natron-vfx) if you plan on doing so.
-
