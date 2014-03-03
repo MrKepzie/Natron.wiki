@@ -34,9 +34,9 @@ Installing on MacOSX<a id = "MacOSX"></a>
 ------------------------------
 
 We provide Natron binaries for MacOSX 10.6 (Snow Leopard) or greater, 32 and 64 bits. 
-We also provide binaries for the basic OpenFX plug-ins:
+We also provide binaries for the basic OpenFX plug-ins which are embedded into Natron.
 
-[Download Link currently unavailable]
+[Sourceforge download](https://sourceforge.net/projects/natron/files/)
 
 Installing on Windows<a id = "Windows"></a>
 ------------------------------
