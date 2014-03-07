@@ -51,22 +51,23 @@ So it becomes
 	#define OCIO_USE_BOOST_PTR 1
 Also, still in OpenColorABI.h, make the following changes:
 
-`#elif defined(_WIN32) || defined(_WIN64) || defined(_WINDOWS) || defined(_MSC_VER)`
-    `// Windows requires you to export from the main library and then import in any others`
-`#ifndef OpenColorIO_STATIC`
-    `#if defined OpenColorIO_EXPORTS`
-      `#define OCIOEXPORT __declspec(dllexport)`
-    `#else`
-	  `#define OCIOEXPORT __declspec(dllimport)`
-    `#endif`
-`#else`
-	`#define OCIOEXPORT`
-`#endif`
-    `#define OCIOHIDDEN`
-`#else // Others platforms not supported atm`
-    `#define OCIOEXPORT`
-    `#define OCIOHIDDEN`
-`#endif`
+    #elif defined(_WIN32) || defined(_WIN64) || defined(_WINDOWS) || defined(_MSC_VER)
+        // Windows requires you to export from the main library and then import in any others
+    #ifndef OpenColorIO_STATIC
+        #if defined OpenColorIO_EXPORTS
+          #define OCIOEXPORT __declspec(dllexport)
+        #else
+	      #define OCIOEXPORT __declspec(dllimport)
+        #endif
+    #else
+	    #define OCIOEXPORT
+    #endif
+        #define OCIOHIDDEN
+    #else // Others platforms not supported atm
+        #define OCIOEXPORT
+        #define OCIOHIDDEN
+    #endif
+
 Save & close.
 Open OpenColorIO.sln under OpenColorIO\build\
 Now, in the properties of the OpenColorIO_STATIC project (right click on the project in the project tree), go to 
