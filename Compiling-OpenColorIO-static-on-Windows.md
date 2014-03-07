@@ -1,4 +1,3 @@
-
 ### Pre-req
 
 * Visual studio 2008/2010/2012 installed. Other versions have not been tested.
@@ -50,17 +49,43 @@ Open OpenColorIO\build\export\OpenColorABI.h and edit the line
 So it becomes
 
 	#define OCIO_USE_BOOST_PTR 1
+Also, still in OpenColorABI.h, make the following changes:
 
+`#elif defined(_WIN32) || defined(_WIN64) || defined(_WINDOWS) || defined(_MSC_VER)`
+    `// Windows requires you to export from the main library and then import in any others`
+`#ifndef OpenColorIO_STATIC`
+    `#if defined OpenColorIO_EXPORTS`
+      `#define OCIOEXPORT __declspec(dllexport)`
+    `#else`
+	  `#define OCIOEXPORT __declspec(dllimport)`
+    `#endif`
+`#else`
+	`#define OCIOEXPORT`
+`#endif`
+    `#define OCIOHIDDEN`
+`#else // Others platforms not supported atm`
+    `#define OCIOEXPORT`
+    `#define OCIOHIDDEN`
+`#endif`
 Save & close.
-
 Open OpenColorIO.sln under OpenColorIO\build\
-Right click on the OpenColorIO_STATIC project --> Properties.
+Now, in the properties of the OpenColorIO_STATIC project (right click on the project in the project tree), go to 
+Configuration Properties --> C/C++ ---> Preprocessor and add OpenColorIO_STATIC to the Preprocessor Definitions. Also remove OpenColorIO_EXPORTS from these defintions.
+
 Go to Configuration Properties->C/C++->General
 Edit Additional Include Directories and add a new line where the boost root directory is located, e.g:
 C:\local\boost_1_55
+
+Go to Go to Configuration Properties->C/C++-> Code generation and set Runtime library to Multi-threaded (/MT).
+
 Click OK and close.
 
 Select the build scheme to Release or Debug (depending on what version you want to build).
 Right click on the OpenColorIO_STATIC project and click on build.
 That's it, you should now have the OpenColorIO.lib under
 OpenColorIO\build\src\core\Release
+
+Note that if you see linking errors about conflicting machine types (x86 and x64) make sure the option
+Configuration Properties--> Linker ---> Advanced --> Target Machine is set to x64 if you're doing a 64 bits build , x86 otherwise.
+
+NB: if you have troubles with tinyxml and yamlcpp, I suggest you to compile them yourself with the sln file (you can generate them yourself from the cmake config in the respective folder).
