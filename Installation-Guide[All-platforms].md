@@ -50,7 +50,7 @@ Currently we only compiled the app in 32 bits, meaning the memory consumption is
 Installing on Linux platforms<a id = "Linux"></a>
 ------------------------------
 
-Currently we do not provide binaries for linux distributions. Natron is really easy to compile. Just follow the [instructions](https://github.com/MrKepzie/Natron/blob/master/INSTALL_LINUX.txt).
+Currently we do not provide binaries for linux distributions. Natron is really easy to compile. Just follow the [instructions](https://github.com/MrKepzie/Natron/blob/master/INSTALL_LINUX.md).
 In order to read and write images you need to compile the openfx-io plug-ins which can be found [here](https://github.com/MrKepzie/openfx-io). Follow the instructions in the README of that repository. 
 
 Same thing applies for all open-source OpenFX plug-ins. Just compile them from their respective repositories.
