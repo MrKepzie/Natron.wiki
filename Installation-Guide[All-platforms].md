@@ -42,7 +42,7 @@ Installing on Windows<a id = "Windows"></a>
 ------------------------------
 
 We only provide a zip package for windows. Unzip and double-click on Natron.exe to start the program.
-Currently we only compiled the app in 32 bits, meaning the memory consumption is limited to 4GB of RAM. We're looking for people willing to build Natron for windows in 64 bits. We're also looking for people willing to create an installer for the end-user, if possible using http://qt-project.org/wiki/Qt-Installer-Framework.
+We're also looking for people willing to create an installer for the end-user, if possible using http://qt-project.org/wiki/Qt-Installer-Framework.
 
 [Sourceforge download](https://sourceforge.net/projects/natron/files/)
 
