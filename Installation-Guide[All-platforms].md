@@ -41,8 +41,7 @@ We also provide binaries for the basic OpenFX plug-ins which are embedded into N
 Installing on Windows<a id = "Windows"></a>
 ------------------------------
 
-We only provide a zip package for windows. Unzip and double-click on Natron.exe to start the program.
-We're also looking for people willing to create an installer for the end-user, if possible using http://qt-project.org/wiki/Qt-Installer-Framework.
+As of Natron 0.94 we now provide an installer to download for 32 bit and 64 bit versions.
 
 [Sourceforge download](https://sourceforge.net/projects/natron/files/)
 
@@ -50,9 +49,14 @@ We're also looking for people willing to create an installer for the end-user, i
 Installing on Linux platforms<a id = "Linux"></a>
 ------------------------------
 
-Currently we do not provide binaries for linux distributions. Natron is really easy to compile. Just follow the [instructions](https://github.com/MrKepzie/Natron/blob/master/INSTALL_LINUX.md).
-In order to read and write images you need to compile the openfx-io plug-ins which can be found [here](https://github.com/MrKepzie/openfx-io). Follow the instructions in the README of that repository. 
+As of Natron 0.94, we provide Natron binaries for the following linux distributions:
 
-Same thing applies for all open-source OpenFX plug-ins. Just compile them from their respective repositories.
+CentOS/RHEL 6.x/7.x (yum install libGLU)
+Fedora 20 (yum install libGLU)
+Ubuntu 12.04/14.04
+Debian 7.5 (apt-get install libegl1-mesa)
+openSUSE 13.1
+Mageia 4.1
+Slackware 14.1
 
-We're looking for people willing to create packages of Natron and some basic open-source OpenFX plug-ins on any Linux distribution. Please contact-us on [Natron's forum](https://groups.google.com/forum/?hl=en#!forum/natron-vfx) if you plan on doing so.
+[Sourceforge download](https://sourceforge.net/projects/natron/files/)
