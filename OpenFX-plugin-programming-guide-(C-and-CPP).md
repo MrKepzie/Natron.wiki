@@ -64,23 +64,16 @@ Architecture of a plug-in
 
 A plug-in is a folder on Windows/Linux and a bundle on MacOSX which can be represented as follows:
 
-
+```
 MyPlugin.ofx.bundle/
-
-Contents/
-
-Win32/
-
-MyPlugin.ofx
-
-Win64/
-
-MyPlugin.ofx
-
-Resource/
-
-MyPlugin.svg
-
+    Contents/
+        Win32/
+            MyPlugin.ofx
+        Win64/
+            MyPlugin.ofx
+        Resource/
+            MyPlugin.svg
+```
 
 The .ofx is just a .so on Linux, a .dylib on MacOSX and a .dll on Windows whose extension has been renamed to .ofx.
 
