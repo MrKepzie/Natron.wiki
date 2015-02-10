@@ -376,20 +376,11 @@ mDeclarePluginFactory(InvertPluginFactory, {}, {});
 
 That macro just declares the class and its virtual functions. The virtual functions are the actions that a host can call on the factory, they are:
 
-
-The load action
-
-
-The unload action
-
-
-The describe action
-
-
-The describe in context action
-
-
-The create instance action
+- The load action
+- The unload action
+- The describe action
+- The describe in context action
+- The create instance action
 
 ```C++
 #define mDeclarePluginFactory(CLASS, LOADFUNCDEF, UNLOADFUNCDEF) \
@@ -497,33 +488,15 @@ The last remaining flags are very important as they define how the render action
 
 I’ll just provide links to the original definition of these flags as they are very well described in the official spec:
 
-
-
-kOfxImageEffectPluginPropSingleInstance (Defaults to false)
-
-
-kOfxImageEffectPluginPropHostFrameThreading (Defaults to true)
-
-
-kOfxImageEffectPropSupportsMultiResolution (Defaults to true)
-
-
-kOfxImageEffectPropSupportsTiles (Defaults to true)
-
-
-kOfxImageEffectPropTemporalClipAccess (Defaults to false)
-
-
-kOfxImageEffectPluginPropFieldRenderTwiceAlways (Defaults to true)
-
-
-kOfxImageEffectPropSupportsMultipleClipPARs (Defaults to false) 
-
-
-kOfxImageEffectPropSupportsMultipleClipDepths (Defaults to false)
-
-
-kOfxImageEffectPluginRenderThreadSafety (Defaults to instance safe: any instance can have a single “render” call at any one time.)
+- kOfxImageEffectPluginPropSingleInstance (Defaults to false)
+- kOfxImageEffectPluginPropHostFrameThreading (Defaults to true)
+- kOfxImageEffectPropSupportsMultiResolution (Defaults to true)
+- kOfxImageEffectPropSupportsTiles (Defaults to true)
+- kOfxImageEffectPropTemporalClipAccess (Defaults to false)
+- kOfxImageEffectPluginPropFieldRenderTwiceAlways (Defaults to true)
+- kOfxImageEffectPropSupportsMultipleClipPARs (Defaults to false) 
+- kOfxImageEffectPropSupportsMultipleClipDepths (Defaults to false)
+- kOfxImageEffectPluginRenderThreadSafety (Defaults to instance safe: any instance can have a single “render” call at any one time.)
 
 The really tricky flags are:
 
@@ -536,11 +509,8 @@ actual region of definition of the image.
 
 -  render thread safety: The default value expects that your plug-in is thread-safe over several instances. In Natron one instance of your plug-in is a node. Generally this default value is good enough, unless you have some dirty global state that you maintain. The best you can do is to have a fully safe thread-safety, in which case several render threads can call the render action simultaneously. The host would then call your render function simultaneously in 2 different cases:
 
-
-Because you set the host frame threading property to true and you’re a fully-safe plug-in. In this case the host will slice up the render window by the amount of available threads and call as many parallel render as it needs.
-
-
-Because your instance is referenced several times in the compositing graph and there’s several render threads ongoing (for example in Natron this would happen if you were to have 2 viewers plugged to the same node).
+1. Because you set the host frame threading property to true and you’re a fully-safe plug-in. In this case the host will slice up the render window by the amount of available threads and call as many parallel render as it needs.
+2. Because your instance is referenced several times in the compositing graph and there’s several render threads ongoing (for example in Natron this would happen if you were to have 2 viewers plugged to the same node).
 
 Depending on all the properties that you defined in the describe action, this is of YOUR RESPONSIBILITY to check in the render action that the image and arguments provided correspond to all the properties you described.
 
@@ -1017,21 +987,11 @@ Setting Parameters
 
 Plugins are free to set parameters in limited set of circumstances, typically relating to user interaction. You can only set parameters in the following actions passed to the plug-in’s main entry function…
 
-
-The Create Instance Action
-
-
-The The Begin Instance Changed Action
-
-
-The The Instance Changed Action
-
-
-The The End Instance Changed Action
-
-
-The The Sync Private Data Action
-
+- The Create Instance Action
+- The The Begin Instance Changed Action
+- The The Instance Changed Action
+- The The End Instance Changed Action
+- The The Sync Private Data Action
 
 
 ## The processor
