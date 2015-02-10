@@ -1,23 +1,8 @@
-1st draft 08/24/2014 Alexandre Gauthier-Foichat
+- 1st draft 08/24/2014 Alexandre Gauthier-Foichat
+- Refined with Pierre Jasmin notes on 02/07/2014
 
 
-Refined with Pierre Jasmin notes on 02/07/2014
-
-
-Table of contents
-
-
-
-Introduction 
-
-
-Presentation of the Support layer
-
-
-Walkthrough : The Invert plug-in
-
-
-Introduction
+# Introduction
 
 
 This guide is intented for confirmed C++ developers who want to develop OpenFX plug-ins using the Natron fork of the OpenFX standard: https://github.com/devernay/openfx.
@@ -29,7 +14,7 @@ First off, the main official specification can be found right there http://openf
 
 I’ll skip all the details regarding packaging of OpenFX pug-ins and the philosophy and focus this document on the programming of OpenFX plug-ins using the Support layer.
 
-What is the Support layer?
+# What is the Support layer?
 
 
 OpenFX is in under the hood just a protocol for a plug-in and a host application to help communicate.
@@ -126,7 +111,7 @@ The plug-in can also call some functions on the host to query some informations.
 The idea of suite is to facilitate evolution, Over time a suite can be versioned and a version supported from an API version.. As such the Support Layer matches an API version. 
 
 
-Using the C++ Support Layer
+## Using the C++ Support Layer
 
 
 A C++ plug-in is composed of 3 objects in the general cases:
@@ -141,7 +126,7 @@ The processor object which is used to do the processing in an optimised way: Ope
 The last class is not mandatory and one could also do the rendering in the plug-in class, though it would not be multi-threaded.
 
 
-The factory
+### The factory
 
 
 It basically serves 3 purposes:
@@ -192,7 +177,7 @@ The following behavior is expected:
 To create a group of plug-ins that will all show up under the same menu in the user interface, you need to set the kOfxImageEffectPluginPropGroupingproperty that is a string containing the menu group under which you want your plug-in appear, e.g: “Transform” or “Color/Transform”
 
 
-The plug-in object
+### The plug-in object
 
 
 This is the main object allowing to bridge with the application. When implementing your plug-in you will want to derive the OFX::ImageEffect class. There are a bunch of virtual functions which are the actions the host application can call. (The functions I mentioned above).
@@ -214,7 +199,7 @@ Some clips can be optional (such as a mask for example) and needs to be set so e
 In the following I will vaguely re-explain the main actions that are generally implemented by a plug-in. Though for more detailed explanation and how to report errors in these functions please check the OpenFX specification which does a full coverage on them.
 
 
-The isIdentity action
+#### The isIdentity action
 
 virtual bool isIdentity(const IsIdentityArguments &args, Clip * &identityClip, double &identityTime) OVERRIDE FINAL
 
@@ -230,7 +215,7 @@ The identityTime parameter must be set to the time at which the effect is an ide
 For example a gain effect whose “Scale” parameter would be set to 1 would be an identity.
 
 
-The changedParam action
+#### The changedParam action
 
 virtual void changedParam(const OFX::InstanceChangedArgs &args, const std::string &paramName) OVERRIDE FINAL;
 
@@ -249,7 +234,7 @@ This function could be used to implement analysis effects (such as a tracker). F
 
 This is also where parameter writing is supposed to be done. For example one can fetch an image, find the most popular color and write it in the parameter, and the next render action will have that parameter value updated. Data can also be stored in the InstanceData Pointer, but they would have to be saved during the syncPrivateData action. 
 
-The getRegionOfDefinition action
+#### The getRegionOfDefinition action
 
 virtual bool getRegionOfDefinition(const OFX::RegionOfDefinitionArguments &args, OfxRectD &rod) OVERRIDE FINAL;
 
@@ -261,7 +246,7 @@ If your plug-in doesn’t apply any geometrical transformation to the image, the
 On the other hand, a crop effect would return the size of the crop area as its region of definition.
 
 
-The getRegionsOfInterest action
+#### The getRegionsOfInterest action
 
 virtual void getRegionsOfInterest(const OFX::RegionsOfInterestArguments &args, OFX::RegionOfInterestSetter &rois) OVERRIDE FINAL;
 
@@ -271,7 +256,7 @@ Even though the name is close to the getRegionOfDefinition action, it doesn’t 
 This function is called by the host before the render action is called. This is called when it wants to pre-render the input images this effect might need. In order to do so, the host needs to ask this effect what is the rectangle of the source image we’re interested in. This is the purpose of this action. In general if your plug-in does need exactly the render window then you don’t have to implement this function. On the other hand , a blur plug-in might have to include the border padding to the region of interest of the input clip.
 
 
-The getClipPreferences action
+#### The getClipPreferences action
 
 virtual void getClipPreferences(ClipPreferencesSetter &clipPreferences) OVERRIDE FINAL;
 
@@ -281,7 +266,7 @@ You rarely need to implement this action. This action is called by the host to a
 For example the shuffle plug-ins uses it when the users chooses different output components or different bit depth.
 
 
-The render action
+#### The render action
 
 virtual void render(const OFX::RenderArguments &args) OVERRIDE FINAL;
 
@@ -309,7 +294,7 @@ For example in the Invert plug-in of the openfx-misc repository, the render func
 
 In this example we use the processor object (ImageInverter) to do the rendering because it enables the multi-threading offered by the host, but we could clearly do the processing in the render function, though, it wouldn’t be multi-threaded (unless we would have set the kOfxImageEffectPluginPropHostFrameThreading property to 1).
 
-The getTimeDomain action
+#### The getTimeDomain action
 
 virtual bool getTimeDomain(OfxRangeD &range) OVERRIDE FINAL;
 
@@ -318,7 +303,7 @@ This action is called by the host to figure out what is the frame range over whi
 Note that in most cases, the default implementation is fine, which is to have effect over the union of ranges of the input effects.
 
 
-The getFramesNeeded action
+#### The getFramesNeeded action
 
 virtual void getFramesNeeded(const OFX::FramesNeededArguments &args, OFX::FramesNeededSetter &frames) OVERRIDE FINAL;
 
@@ -330,7 +315,7 @@ in turn specify exactly what images will be fetched with the fetchImage(…) fun
 
 Note that by default, when implementing a simple effect such as Invert, you only need the source image at the current time, the default implementation handles it for you so you don’t have to implement it.
 
-The processor
+### The processor
 
 
 The host application can implement the multi-thread suite. Remember, a suite is a set of functions that a host can implement, offering some functionalities to the plug-in. In this case this suite is designed to offer SMP style multi-processing.
@@ -347,7 +332,7 @@ The getValue function of a parameter can be quite expensive and it’s better to
 Same applies for the fetchImage function.
 
 
-Walkthrough: The invert plug-in
+# Walkthrough: The invert plug-in
 
 
 In this part we will examine the source code of the Invert plug-in  and comment the relevant parts.
@@ -398,7 +383,7 @@ The plug-in must be registered with its raw ID (the plug-in identifier for the h
 Now that we have that small function, we need to define the InvertPluginFactory.
 
 
-The Factory
+## The Factory
 
 
 We declare the class in the .cpp file, using the handy macro that was created for that purpose: 
@@ -459,7 +444,7 @@ Otherwise, if you were to need to implement them, put a semi-colon ; as paramete
 Let’s take a look at the…
 
 
-Create instance action: 
+### Create instance action: 
 
 
 OFX::ImageEffect* InvertPluginFactory::createInstance(OfxImageEffectHandle handle, OFX::ContextEnum /*context*/)
@@ -474,7 +459,7 @@ OFX::ImageEffect* InvertPluginFactory::createInstance(OfxImageEffectHandle handl
 All it does is creating an instance of our plug-in class. We will cover the plug-in class later on when we’re done with the factory.
 
 
-The describe action:
+### The describe action:
 
 
 Defines the relevant properties of our plug-in so that the host can use it in an appropriate manner:
@@ -620,7 +605,7 @@ You can also throw a kOfxStatFailed exception if the arguments aren’t suited t
 plug-in doesn’t crash the host application because the host did a mistake.
 
 
-The describeInContext action:
+### The describeInContext action:
 
 
 In this function we define our clips (inputs/output) and the parameters of the plug-in. 
@@ -836,7 +821,7 @@ The layout hint is a hint to the application as to whether the parameters should
 We’re now ready and set to talk about the plug-in class…
 
 
-The plug-in
+## The plug-in
 
 
 Your class should inherit the OFX::ImageEffect class which gives you access to a bunch of virtual functions to implement. Those functions represent the actions the host can call on your plug-in.
@@ -853,7 +838,7 @@ In the Invert plug-in, we only needed to implement 3 actions:
 - the changed clip action
 
 
-The constructor:
+### The constructor:
 
 
 InvertPlugin(OfxImageEffectHandle handle)
@@ -908,7 +893,7 @@ In the constructor, we fetch all  clips and parameters that we previously define
 At this point, if the plug-in would be instantiated from a project saved by a user with serialised values, all the parameters would already have their value restored by now. If you do not want a parameter to be persistent (i.e serialised) then call setIsPersistent(false) on the parameter descriptor in the describeInContext action.
 
 
-The isIdentity action:
+### The isIdentity action:
 
 
 As a reminder, a plug-in is identity when it doesn’t transform in any way the source image. In our case if the R,G,B,A parameters are checked off, then our plug-in doesn’t do anything anymore. 
@@ -964,7 +949,7 @@ So as a general rule of thumbs:
 - Call getValue for all parameters that do not animate
 
 
-The changedClip action:
+### The changedClip action:
 
 
 void
@@ -1007,7 +992,7 @@ This action is called when the user changes a connection of the plug-in: when th
 In our case we query whether the input clip is a premultiplied image or not and set the value of the Unpremultiply parameter according to the input image state.
 
 
-The render action:
+### The render action:
 
 
 void
@@ -1333,7 +1318,7 @@ The The Sync Private Data Action
 
 
 
-The processor
+## The processor
 
 This class is actually decomposed in 2 classes: 
 
@@ -1349,7 +1334,7 @@ This base class only holds the setters and getters for parameters values and ima
 The only relevant function in the processor is the…
 
 
-multiThreadProcessImages function:
+### multiThreadProcessImages function:
 
 
 In the invert plug-in we do a special thing here: we template a new function named process() with the parameters of the plug-in (process red, process green , process blue, process alpha). The reason we do that is that it creates very well
