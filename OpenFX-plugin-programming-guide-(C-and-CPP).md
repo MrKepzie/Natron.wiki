@@ -343,40 +343,28 @@ First, let’s take a look at the PluginRegistration.cpp file.
 Any plug-in must register in the following function a static factory of the plug-in:
 
 
+```C++
 namespace OFX
-
 {
-
     namespace Plugin
-
     {
-
         void getPluginIDs(OFX::PluginFactoryArray &ids)
-
         {
-
             …
-
         }
-
     }
-
 }
-
+```
 
 In the invert example, we made a function in the plug-in named getInvertPluginID, declared in Invert.h , defined in Invert.cpp and in that function we just instantiate our factory that we declared above:
 
-
+```C++
 void getInvertPluginID(OFX::PluginFactoryArray &ids)
-
 {
-
     static InvertPluginFactory p(kPluginIdentifier, kPluginVersionMajor, kPluginVersionMinor);
-
     ids.push_back(&p);
-
 }
-
+```
 
 The plug-in must be registered with its raw ID (the plug-in identifier for the host application) and its version. The host application can then sort the plug-ins by versions and try to avoid duplicates.
 
@@ -387,9 +375,10 @@ Now that we have that small function, we need to define the InvertPluginFactory.
 
 
 We declare the class in the .cpp file, using the handy macro that was created for that purpose: 
-mDeclarePluginFactory(InvertPluginFactory, {}, {});
 
- 
+```C++
+mDeclarePluginFactory(InvertPluginFactory, {}, {});
+``` 
 
 
 That macro just declares the class and its virtual functions. The virtual functions are the actions that a host can call on the factory, they are:
@@ -409,28 +398,19 @@ The describe in context action
 
 The create instance action
 
+```C++
 #define mDeclarePluginFactory(CLASS, LOADFUNCDEF, UNLOADFUNCDEF) \
-
   class CLASS : public OFX::PluginFactoryHelper \
-
   { \
-
   public: \
-
   CLASS(const std::string& id, unsigned int verMaj, unsigned int verMin):OFX::PluginFactoryHelper(id, verMaj, verMin){} \
-
   virtual void load() LOADFUNCDEF ;\
-
   virtual void unload() UNLOADFUNCDEF ;\
-
   virtual void describe(OFX::ImageEffectDescriptor &desc); \
-
   virtual void describeInContext(OFX::ImageEffectDescriptor &desc, OFX::ContextEnum context); \
-
   virtual OFX::ImageEffect* createInstance(OfxImageEffectHandle handle, OFX::ContextEnum context); \
-
   };
-
+```
 
 I won’t go through the definition of those actions as the specification does a great job for that (just click on the links above). The 3 parameters of the factory declaring macro are the name of the factory, and 2 other arguments used wether you want to implement the load and unload actions or not.
 
@@ -446,15 +426,12 @@ Let’s take a look at the…
 
 ### Create instance action: 
 
-
+```C++
 OFX::ImageEffect* InvertPluginFactory::createInstance(OfxImageEffectHandle handle, OFX::ContextEnum /*context*/)
-
 {
-
     return new InvertPlugin(handle);
-
 }
-
+```
 
 All it does is creating an instance of our plug-in class. We will cover the plug-in class later on when we’re done with the factory.
 
@@ -464,56 +441,34 @@ All it does is creating an instance of our plug-in class. We will cover the plug
 
 Defines the relevant properties of our plug-in so that the host can use it in an appropriate manner:
 
-
+```C++
 void InvertPluginFactory::describe(OFX::ImageEffectDescriptor &desc)
-
 {
-
     // basic labels
-
     desc.setLabels(kPluginName, kPluginName, kPluginName);
-
     desc.setPluginGrouping(kPluginGrouping);
-
     desc.setPluginDescription(kPluginDescription);
 
-
     // add the supported contexts
-
     desc.addSupportedContext(eContextFilter);
-
     desc.addSupportedContext(eContextGeneral);
-
     desc.addSupportedContext(eContextPaint);
 
-
     // add supported pixel depths
-
     desc.addSupportedBitDepth(eBitDepthUByte);
-
     desc.addSupportedBitDepth(eBitDepthUShort);
-
     desc.addSupportedBitDepth(eBitDepthFloat);
 
-
     // set a few flags
-
     desc.setSingleInstance(false);
-
     desc.setHostFrameThreading(false);
-
     desc.setSupportsMultiResolution(true);
-
     desc.setSupportsTiles(true);
-
     desc.setTemporalClipAccess(false);
-
     desc.setRenderTwiceAlways(false);
-
     desc.setSupportsMultipleClipPARs(false);
-
-
 }
+```
 
 
 The labels of the plug-in are essentially a duplicate of the name of the plug-in but that is meant to be seen in different places in the user interface. In our case we use the plug-in name for all 3 labels (label,shortLabel,longLabel).
@@ -610,139 +565,76 @@ plug-in doesn’t crash the host application because the host did a mistake.
 
 In this function we define our clips (inputs/output) and the parameters of the plug-in. 
 
-
+```C++
 void InvertPluginFactory::describeInContext(OFX::ImageEffectDescriptor &desc, OFX::ContextEnum context)
-
 {
-
     // Source clip only in the filter context
-
     // create the mandated source clip
-
     ClipDescriptor *srcClip = desc.defineClip(kOfxImageEffectSimpleSourceClipName);
-
     srcClip->addSupportedComponent(ePixelComponentRGBA);
-
     srcClip->addSupportedComponent(ePixelComponentRGB);
-
     srcClip->addSupportedComponent(ePixelComponentAlpha);
-
     srcClip->setTemporalClipAccess(false);
-
     srcClip->setSupportsTiles(true);
-
     srcClip->setIsMask(false);
-
     
-
     // create the mandated output clip
-
     ClipDescriptor *dstClip = desc.defineClip(kOfxImageEffectOutputClipName);
-
     dstClip->addSupportedComponent(ePixelComponentRGBA);
-
     dstClip->addSupportedComponent(ePixelComponentRGB);
-
     dstClip->addSupportedComponent(ePixelComponentAlpha);
-
     dstClip->setSupportsTiles(true);
 
-
     if (context == eContextGeneral || context == eContextPaint) {
-
         ClipDescriptor *maskClip = context == eContextGeneral ? desc.defineClip(“Mask”) : desc.defineClip(“Brush”);
-
         maskClip->addSupportedComponent(ePixelComponentAlpha);
-
         maskClip->setTemporalClipAccess(false);
-
         if (context == eContextGeneral) {
-
             maskClip->setOptional(true);
-
         }
-
         maskClip->setSupportsTiles(true);
-
         maskClip->setIsMask(true);
-
     }
-
 
     // make some pages and to things in
-
     PageParamDescriptor *page = desc.definePageParam(“Controls”);
-
-
+ 
     {
-
         OFX::BooleanParamDescriptor* param = desc.defineBooleanParam(kParamProcessR);
-
         param->setLabels(kParamProcessRLabel, kParamProcessRLabel, kParamProcessRLabel);
-
         param->setHint(kParamProcessRHint);
-
         param->setDefault(true);
-
         param->setLayoutHint(eLayoutHintNoNewLine);
-
         page->addChild(*param);
-
     }
-
     {
-
         OFX::BooleanParamDescriptor* param = desc.defineBooleanParam(kParamProcessG);
-
         param->setLabels(kParamProcessGLabel, kParamProcessGLabel, kParamProcessGLabel);
-
         param->setHint(kParamProcessGHint);
-
         param->setDefault(true);
-
         param->setLayoutHint(eLayoutHintNoNewLine);
-
         page->addChild(*param);
-
     }
-
     {
-
         OFX::BooleanParamDescriptor* param = desc.defineBooleanParam( kParamProcessB );
-
         param->setLabels(kParamProcessBLabel, kParamProcessBLabel, kParamProcessBLabel);
-
         param->setHint(kParamProcessBHint);
-
         param->setDefault(true);
-
         param->setLayoutHint(eLayoutHintNoNewLine);
-
         page->addChild(*param);
-
     }
-
     {
-
         OFX::BooleanParamDescriptor* param = desc.defineBooleanParam( kParamProcessA );
-
         param->setLabels(kParamProcessALabel, kParamProcessALabel, kParamProcessALabel);
-
         param->setHint(kParamProcessAHint);
-
         param->setDefault(true);
-
         page->addChild(*param);
-
     }
-
 
     ofxsPremultDescribeParams(desc, page);
-
     ofxsMaskMixDescribeParams(desc, page);
-
 }
-
+```
 
 First we define our clips. Your plug-in MUST have an output clip. Then depending in which context the describe action is called, you can define one or more input clips.
 
@@ -840,53 +732,31 @@ In the Invert plug-in, we only needed to implement 3 actions:
 
 ### The constructor:
 
-
+```C++
 InvertPlugin(OfxImageEffectHandle handle)
-
             : ImageEffect(handle)
-
             , dstClip_(0)
-
             , srcClip_(0)
-
     {
-
         dstClip_ = fetchClip(kOfxImageEffectOutputClipName);
-
         assert(dstClip_ && (dstClip_->getPixelComponents() == ePixelComponentRGB || dstClip_->getPixelComponents() == ePixelComponentRGBA || dstClip_->getPixelComponents() == ePixelComponentAlpha));
-
         srcClip_ = fetchClip(kOfxImageEffectSimpleSourceClipName);
-
         assert(srcClip_ && (srcClip_->getPixelComponents() == ePixelComponentRGB || srcClip_->getPixelComponents() == ePixelComponentRGBA || srcClip_->getPixelComponents() == ePixelComponentAlpha));
-
         maskClip_ = getContext() == OFX::eContextFilter ? NULL : fetchClip(getContext() == OFX::eContextPaint ? “Brush” : “Mask”);
-
         assert(!maskClip_ || maskClip_->getPixelComponents() == ePixelComponentAlpha);
-
         _paramProcessR = fetchBooleanParam(kParamProcessR);
-
         _paramProcessG = fetchBooleanParam(kParamProcessG);
-
         _paramProcessB = fetchBooleanParam(kParamProcessB);
-
         _paramProcessA = fetchBooleanParam(kParamProcessA);
-
         assert(_paramProcessR && _paramProcessG && _paramProcessB && _paramProcessA);
-
         _premult = fetchBooleanParam(kParamPremult);
-
         _premultChannel = fetchChoiceParam(kParamPremultChannel);
-
         assert(_premult && _premultChannel);
-
         _mix = fetchDoubleParam(kParamMix);
-
         _maskInvert = fetchBooleanParam(kParamMaskInvert);
-
         assert(_mix && _maskInvert);
-
     }
-
+```
 
 In the constructor, we fetch all  clips and parameters that we previously defined in the factory.
 
@@ -901,41 +771,26 @@ As a reminder, a plug-in is identity when it doesn’t transform in any way the 
 So in the isIdentity action, we just check if at least one the parameters is checked. If not, then we can say we’re identity of the input clip at the same time that was given in parameter.
 
 
+```C++
 bool
-
 InvertPlugin::isIdentity(const IsIdentityArguments &args, Clip * &identityClip, double &/*identityTime*/)
-
 {
-
     bool red, green, blue, alpha;
-
     double mix;
-
     _paramProcessR->getValueAtTime(args.time, red);
-
     _paramProcessG->getValueAtTime(args.time, green);
-
     _paramProcessB->getValueAtTime(args.time, blue);
-
     _paramProcessA->getValueAtTime(args.time, alpha);
-
     _mix->getValueAtTime(args.time, mix);
 
-
     if (mix == 0. || (!red && !green && !blue && !alpha)) {
-
         identityClip = srcClip_;
-
         return true;
-
     } else {
-
         return false;
-
     }
-
 }
-
+```
 
 Note here that we use the getValueAtTime() function on the parameters and not the getValue() function. We do this because those parameter animate and we want to fetch their exact value at the time given in parameter of the action.
 
@@ -951,39 +806,24 @@ So as a general rule of thumbs:
 
 ### The changedClip action:
 
-
+```C++
 void
-
 InvertPlugin::changedClip(const InstanceChangedArgs &args, const std::string &clipName)
-
 {
-
     if (clipName == kOfxImageEffectSimpleSourceClipName && srcClip_ && args.reason == OFX::eChangeUserEdit) {
-
         switch (srcClip_->getPreMultiplication()) {
-
             case eImageOpaque:
-
                 break;
-
             case eImagePreMultiplied:
-
                 _premult->setValue(true);
-
                 break;
-
             case eImageUnPreMultiplied:
-
                 _premult->setValue(false);
-
                 break;
-
         }
-
     }
-
 }
-
+```
 
 In the Invert plug-in we have a special parameter that can be checked to unpremultiply the colour channels (RGB) by the Alpha channel before inverting the image.
 
@@ -994,154 +834,88 @@ In our case we query whether the input clip is a premultiplied image or not and 
 
 ### The render action:
 
-
+```C++
 void
-
 InvertPlugin::render(const OFX::RenderArguments &args)
-
 {
-
     // instantiate the render code based on the pixel depth of the dst clip
-
     OFX::BitDepthEnum       dstBitDepth    = dstClip_->getPixelDepth();
-
     OFX::PixelComponentEnum dstComponents  = dstClip_->getPixelComponents();
 
-
     // do the rendering
-
     if (dstComponents == OFX::ePixelComponentRGBA) {
-
         switch (dstBitDepth) {
-
             case OFX::eBitDepthUByte : {
-
                 ImageInverter fred(*this);
-
                 setupAndProcess(fred, args);
-
             }
-
                 break;
-
 
             case OFX::eBitDepthUShort : {
-
                 ImageInverter fred(*this);
-
                 setupAndProcess(fred, args);
-
             }
-
                 break;
 
-
             case OFX::eBitDepthFloat : {
-
                 ImageInverter<float, 4, 1> fred(*this);
-
                 setupAndProcess(fred, args);
-
             }
-
                 break;
 
             default :
-
                 OFX::throwSuiteStatusException(kOfxStatErrUnsupported);
-
         }
-
     } else if (dstComponents == OFX::ePixelComponentRGB) {
-
         switch (dstBitDepth) {
-
             case OFX::eBitDepthUByte : {
-
                 ImageInverter fred(*this);
-
                 setupAndProcess(fred, args);
-
             }
-
                 break;
-
 
             case OFX::eBitDepthUShort : {
-
                 ImageInverter fred(*this);
-
                 setupAndProcess(fred, args);
-
             }
-
                 break;
 
-
             case OFX::eBitDepthFloat : {
-
                 ImageInverter<float, 3, 1> fred(*this);
-
                 setupAndProcess(fred, args);
-
             }
-
                 break;
 
             default :
-
                 OFX::throwSuiteStatusException(kOfxStatErrUnsupported);
-
         }
-
     } else {
-
         assert(dstComponents == OFX::ePixelComponentAlpha);
-
         switch (dstBitDepth) {
-
             case OFX::eBitDepthUByte : {
-
                 ImageInverter fred(*this);
-
                 setupAndProcess(fred, args);
-
             }
-
                 break;
-
 
             case OFX::eBitDepthUShort : {
-
                 ImageInverter fred(*this);
-
                 setupAndProcess(fred, args);
-
             }
-
                 break;
 
-
             case OFX::eBitDepthFloat : {
-
                 ImageInverter<float, 1, 1> fred(*this);
-
                 setupAndProcess(fred, args);
-
             }
-
                 break;
 
             default :
-
                 OFX::throwSuiteStatusException(kOfxStatErrUnsupported);
-
         }
-
     }
-
 }
-
+```
 
 In this function we instantiate the processor that will do the job with the good parameters.
 
@@ -1149,121 +923,70 @@ We query the bit depth and the pixel components of the output clip and instantia
 
 We then can call the setupAndProcess function which will continue setting up the render.
 
-
+```C++
 void
-
 InvertPlugin::setupAndProcess(InvertBase &processor, const OFX::RenderArguments &args)
-
 {
-
     // get a dst image
-
     std::auto_ptr dst(dstClip_->fetchImage(args.time));
-
     if (!dst.get()) {
-
         OFX::throwSuiteStatusException(kOfxStatFailed);
-
     }
-
     OFX::BitDepthEnum dstBitDepth       = dst->getPixelDepth();
-
     OFX::PixelComponentEnum dstComponents  = dst->getPixelComponents();
 
-
     // fetch main input image
-
     std::auto_ptr src(srcClip_->fetchImage(args.time));
 
-
     // make sure bit depths are sane
-
     if (src.get()) {
-
         OFX::BitDepthEnum    srcBitDepth      = src->getPixelDepth();
-
         OFX::PixelComponentEnum srcComponents = src->getPixelComponents();
 
-
         // see if they have the same depths and bytes and all
-
         if (srcBitDepth != dstBitDepth || srcComponents != dstComponents) {
-
             OFX::throwSuiteStatusException(kOfxStatErrImageFormat);
-
         }
-
     }
-
 
     // auto ptr for the mask.
-
     std::auto_ptr mask((getContext() != OFX::eContextFilter) ? maskClip_->fetchImage(args.time) : 0);
 
-
     // do we do masking
-
     if (getContext() != OFX::eContextFilter && maskClip_->isConnected()) {
-
         // say we are masking
-
         processor.doMasking(true);
 
-
         // Set it in the processor
-
         processor.setMaskImg(mask.get());
-
     }
 
-
     bool red, green, blue, alpha;
-
     _paramProcessR->getValueAtTime(args.time, red);
-
     _paramProcessG->getValueAtTime(args.time, green);
-
     _paramProcessB->getValueAtTime(args.time, blue);
-
     _paramProcessA->getValueAtTime(args.time, alpha);
-
     bool premult;
-
     int premultChannel;
-
     _premult->getValueAtTime(args.time, premult);
-
     _premultChannel->getValueAtTime(args.time, premultChannel);
-
     double mix;
-
     _mix->getValueAtTime(args.time, mix);
-
     bool maskInvert;
-
     _maskInvert->getValueAtTime(args.time, maskInvert);
-
     processor.setValues(red, green, blue, alpha, premult, premultChannel, mix, maskInvert);
 
-
     // set the images
-
     processor.setDstImg(dst.get());
-
     processor.setSrcImg(src.get());
 
-
     // set the render window
-
     processor.setRenderWindow(args.renderWindow);
 
-
     // Call the base class process member, this will call the derived templated process code
-
     processor.process();
-
 }
-
+```
 
 First thing we do is fetching the output image in which we will render. If the pointer is NULL then we fail the render of course, there must be something terribly wrong in the host application for that to happen.
 
@@ -1343,59 +1066,37 @@ optimised code thanks to the compiler.
 
 So here the interesting function in the Invert example is actually the process function….
 
-
+```C++
 template
-
     void process(const OfxRectI& procWindow)
-
     {
-
         float unpPix[4];
-
         float tmpPix[4];
-
         for (int y = procWindow.y1; y < procWindow.y2; y++) {
-
             if (_effect.abort()) {
-
                 break;
-
             }
-
 
             PIX *dstPix = (PIX *) _dstImg->getPixelAddress(procWindow.x1, y);
 
-
             for (int x = procWindow.x1; x < procWindow.x2; x++) {
-
 
                 const PIX *srcPix = (const PIX *)  (_srcImg ? _srcImg->getPixelAddress(x, y) : 0);
 
-
                 // do we have a source image to scale up
-
                 ofxsUnPremult<PIX, nComponents, maxValue>(srcPix, unpPix, _premult, _premultChannel);
-
                 tmpPix[0] = dored   ? (1. – unpPix[0]) : unpPix[0];
-
                 tmpPix[1] = dogreen ? (1. – unpPix[1]) : unpPix[1];
-
                 tmpPix[2] = doblue  ? (1. – unpPix[2]) : unpPix[2];
-
                 tmpPix[3] = doalpha ? (1. – unpPix[3]) : unpPix[3];
-
                 ofxsPremultMaskMixPix<PIX, nComponents, maxValue, true>(tmpPix, _premult, _premultChannel, x, y, srcPix, _doMasking, _maskImg, _mix, _maskInvert, dstPix);
 
-
                 // increment the dst pixel
-
                 dstPix += nComponents;
-
             }
-
         }
-
     }
+```
 
 
 This function takes in parameter for 1 thread what portion of the image it should render (procWindow). Typically the more threads the end-user computer has, the smaller the procWindow will be. 
