@@ -24,9 +24,7 @@ They do so with a C API using blind handles and properties which are uniquely id
 To help using this API, the official guys from the OpenFX association have made a C++ wrapper around it so it is easier to use. The wrapper on the plug-in side is called the Support layer and the one on the Host side (the application, e.g: Natron) is called the HostSupport layer.
 
 
-The official repository of the OpenFX association is actively maintained though their C++ layers contain bugs and
-
-missing implementations . That’s why the Natron dev team has forked it and continue maintaining it and fixing bugs whilst also incorporating new features of the newer versions of OpenFX.
+The official repository of the OpenFX association is actively maintained though their C++ layers contain bugs and missing implementations . That’s why the Natron dev team has forked it and continue maintaining it and fixing bugs whilst also incorporating new features of the newer versions of OpenFX.
 
 The official repository of the OpenFX association can be found here: https://github.com/ofxa/openfx
 
@@ -135,9 +133,7 @@ The clips are the objects that refer the input images (in Natron a clip is the a
 
 Declaring some properties of the plug-in to the host application. This is done in the describe function. This is where the plug-in defines its name, which bit depths it can support,, whether it can support multi-resolution images, whether it will need fetching images at different times, whether it supports interlaced images, whether it supports multi-threading…. etc
 
-See the invert plug-in describe function here https://github.com/devernay/openfx-misc/blob/master/Invert/Invert.cpp
-
-for an example of the function.
+See the invert plug-in describe function here https://github.com/devernay/openfx-misc/blob/master/Invert/Invert.cpp for an example of the function.
 
 All properties defined in the describe function are well covered by the OpenFX specification though some need some extra caution:
 
@@ -302,9 +298,7 @@ virtual void getFramesNeeded(const OFX::FramesNeededArguments &args, OFX::Frames
 
 If you were to write a plug-in that needs images at different times to do its processing, e.g: a Retiming plug-in that would need the image at T – 1 and T + 1 in order to produce the image at frame T, you need to implement this action.
 
-This is called by the host to figure out what image you will need to render so it can pre-render them. You should
-
-in turn specify exactly what images will be fetched with the fetchImage(…) function in render. 
+This is called by the host to figure out what image you will need to render so it can pre-render them. You should in turn specify exactly what images will be fetched with the fetchImage(…) function in render. 
 
 Note that by default, when implementing a simple effect such as Invert, you only need the source image at the current time, the default implementation handles it for you so you don’t have to implement it.
 
@@ -464,13 +458,9 @@ You can also specify subgroups, such as: “MyPluginGroup/Filters”.
 The plug-in description is generally what is seen in the help window the host offers for that plug-in. In Natron this is what the user sees when clicking on the ? button of the plug-in.
 
 
-Now we must define the contexts we can support. You almost always want to support the general context, this is the context that offers maximum flexibility to your plug-in. The filter context is essentially different of the General context
+Now we must define the contexts we can support. You almost always want to support the general context, this is the context that offers maximum flexibility to your plug-in. The filter context is essentially different of the General context because it allows only 1 non optional input clip and doesn’t allow masks.
 
-because it allows only 1 non optional input clip and doesn’t allow masks.
-
-The paint context is rarely used but just says that if a mask were to be defined, then its name should not be “Mask” but “Brush”. Some host application could then in the paint context
-
-offer a different use interface. In Natron however we do not and the paint context is essentially treated as other contexts.
+The paint context is rarely used but just says that if a mask were to be defined, then its name should not be “Mask” but “Brush”. Some host application could then in the paint context offer a different use interface. In Natron however we do not and the paint context is essentially treated as other contexts.
 
 As a general rule, try to support as many contexts as you can, this is cheap to do and offers maximum portability across all available host applications.
 
@@ -503,9 +493,7 @@ The really tricky flags are:
 
 - Multi-resolution: Do you support input and output images which have different region of definition ? In this case they can have arbitrary size (different) and the origin can be something else than 0,0
 
-- Tiles: Do you support render windows that are different than the full region of definition of an image ? If true then the render window provided as parameter of the render action can be set to a rectangle  smaller than the
-
-actual region of definition of the image.
+- Tiles: Do you support render windows that are different than the full region of definition of an image ? If true then the render window provided as parameter of the render action can be set to a rectangle  smaller than the actual region of definition of the image.
 
 -  render thread safety: The default value expects that your plug-in is thread-safe over several instances. In Natron one instance of your plug-in is a node. Generally this default value is good enough, unless you have some dirty global state that you maintain. The best you can do is to have a fully safe thread-safety, in which case several render threads can call the render action simultaneously. The host would then call your render function simultaneously in 2 different cases:
 
@@ -518,9 +506,7 @@ If the image doesn’t have a format you can exploit, then fail the render actio
 
 OFX::throwSuiteStatusException(kOfxStatErrImageFormat);
 
-You can also throw a kOfxStatFailed exception if the arguments aren’t suited to your plug-in too. This is then the host responsibility to provide you arguments that are good enough for your plug-in, but catching errors ensures that your
-
-plug-in doesn’t crash the host application because the host did a mistake.
+You can also throw a kOfxStatFailed exception if the arguments aren’t suited to your plug-in too. This is then the host responsibility to provide you arguments that are good enough for your plug-in, but catching errors ensures that your plug-in doesn’t crash the host application because the host did a mistake.
 
 
 ### The describeInContext action:
@@ -601,9 +587,7 @@ void InvertPluginFactory::describeInContext(OFX::ImageEffectDescriptor &desc, OF
 
 First we define our clips. Your plug-in MUST have an output clip. Then depending in which context the describe action is called, you can define one or more input clips.
 
-The input clips in Natron are seen from left to right in reverse order of the one you declared your clips. That is if you define your clip “MyInput1″ and “MyInput2″ in that order, Natron
-
-would then instantiate the node this way:
+The input clips in Natron are seen from left to right in reverse order of the one you declared your clips. That is if you define your clip “MyInput1″ and “MyInput2″ in that order, Natron would then instantiate the node this way:
 
 
     MyInput2    MyInput1
@@ -637,9 +621,7 @@ A parameter should always belong to a page. If you fail to put it into a page, t
 
 Each parameter have a label (the visible label on the left hand side of the parameter in the settings panel) and a script name. This is important to have some sort of standard for naming.
 
-Otherwise the user ends-up with a poorly aligned user interface and more importantly the scripting of the application gets messier because it is not easy to reference parameters in a script which have
-
-space into their name!
+Otherwise the user ends-up with a poorly aligned user interface and more importantly the scripting of the application gets messier because it is not easy to reference parameters in a script which have space into their name!
 
 
 Generally we use the following convention for naming parameters: (this is what can be used in a script)
@@ -964,10 +946,7 @@ In Natron we return a NULL image, but the plug-in should always check whether a 
 If the image returned is NULL then you can do 2 possible things: render black and transparent yourself in the processor (that’s what we do in the invert plug-in) or fail the render and the host will probably render black on its own.
 
 
-The next thing we do is checking that the input image and output image bit depths and components match. Remember that in the describe function we set the  kOfxImageEffectPropSupportsMultipleClipPARs
-
-
-and kOfxImageEffectPropSupportsMultipleClipDepths properties to false, indicating that we expect the input and output images to have the same properties.
+The next thing we do is checking that the input image and output image bit depths and components match. Remember that in the describe function we set the  kOfxImageEffectPropSupportsMultipleClipPARs and kOfxImageEffectPropSupportsMultipleClipDepths properties to false, indicating that we expect the input and output images to have the same properties.
 
 
 Now depending on the context we can also fetch our mask. If the mask is NULL because it is not connected, this not an issue: this is an optional input and your processing code should take into account the fact that this mask might not exist.
@@ -1013,9 +992,7 @@ The only relevant function in the processor is the…
 ### multiThreadProcessImages function:
 
 
-In the invert plug-in we do a special thing here: we template a new function named process() with the parameters of the plug-in (process red, process green , process blue, process alpha). The reason we do that is that it creates very well
-
-optimised code thanks to the compiler.
+In the invert plug-in we do a special thing here: we template a new function named process() with the parameters of the plug-in (process red, process green , process blue, process alpha). The reason we do that is that it creates very well optimised code thanks to the compiler.
 
 So here the interesting function in the Invert example is actually the process function….
 
@@ -1056,9 +1033,7 @@ This function takes in parameter for 1 thread what portion of the image it shoul
 
 This function will be called by the host with new threads  it has launched using the multi-thread suite. That’s exactly what does the processor.process() function in the setupAndProcess code.
 
-Make sure that the code in this function can be well multi-threaded and doesn’t require much synchronisation overhead between the threads, in which case you would be better off doing that processing directly in the 
-
-render function without requiring launching new threads.
+Make sure that the code in this function can be well multi-threaded and doesn’t require much synchronisation overhead between the threads, in which case you would be better off doing that processing directly in the render function without requiring launching new threads.
 
 
 In this example we just loop over the scan lines first and the over each pixel in a scan-line. 
