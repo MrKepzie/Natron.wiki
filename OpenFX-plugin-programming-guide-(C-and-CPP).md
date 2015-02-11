@@ -954,18 +954,17 @@ Don’t forget to set the src and dst image pointers to the processor as well as
 
 Note that it is FORBIDDEN to set values of parameters (i.e: calling setValue() and setValueAtTime()) in the render action. If you were to update some parameters after your render call then this is not the place to do so.
 
-Reminder from the spec:
+Reminder from [the spec](http://openfx.sourceforge.net/Documentation/1.3/Reference/ch09s11.html):
 
-
-Setting Parameters
-
-Plugins are free to set parameters in limited set of circumstances, typically relating to user interaction. You can only set parameters in the following actions passed to the plug-in’s main entry function…
-
-- The Create Instance Action
-- The Begin Instance Changed Action
-- The Instance Changed Action
-- The End Instance Changed Action
-- The Sync Private Data Action
+> Setting Parameters
+> 
+> Plugins are free to set parameters in limited set of circumstances, typically relating to user interaction. You can only set parameters in the following actions passed to the plug-in’s main entry function…
+> 
+> - The Create Instance Action
+> - The Begin Instance Changed Action
+> - The Instance Changed Action
+> - The End Instance Changed Action
+> - The Sync Private Data Action
 
 
 ## The processor
