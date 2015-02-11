@@ -124,16 +124,16 @@ It basically serves 3 purposes:
 
 Instantiating the plug-in object.
 
-Declaring some parameters/clips: This is done in the describeInContext function. The parameters are what the user *could* (generally can, but not if they are hidden/disabled) interact with in the user interface. They are several types of parameters and they are quite well described in the [OpenFX specification](http://openfx.sourceforge.net/Documentation/1.3/ofxProgrammingReference.html#ParametersChapter). What you can control is whether the user can animate them, their name, default value, etc… Please check out the examples in the openfx-misc for implementation details.
+Declaring some parameters/clips: This is done in the `describeInContext` function. The parameters are what the user *could* (generally can, but not if they are hidden/disabled) interact with in the user interface. They are several types of parameters and they are quite well described in the [OpenFX specification](http://openfx.sourceforge.net/Documentation/1.3/ofxProgrammingReference.html#ParametersChapter). What you can control is whether the user can animate them, their name, default value, etc… Please check out the examples in the openfx-misc for implementation details.
 
 The clips are the objects that refer the input images (in Natron a clip is the arrow between 2 nodes). This is a view of the plug-in of another input plug-in. The plug-in must always define an output clip: This is where the output image of this plug-in will be defined.
 
 
-Declaring some properties of the plug-in to the host application. This is done in the describe function. This is where the plug-in defines its name, which bit depths it can support,, whether it can support multi-resolution images, whether it will need fetching images at different times, whether it supports interlaced images, whether it supports multi-threading…. etc
+Declaring some properties of the plug-in to the host application. This is done in the `describe` function. This is where the plug-in defines its name, which bit depths it can support,, whether it can support multi-resolution images, whether it will need fetching images at different times, whether it supports interlaced images, whether it supports multi-threading…. etc
 
 See the [invert plug-in describe function](https://github.com/devernay/openfx-misc/blob/master/Invert/Invert.cpp) for an example of the function.
 
-All properties defined in the describe function are well covered by the OpenFX specification though some need some extra caution:
+All properties defined in the `describe` function are well covered by the OpenFX specification though some need some extra caution:
 
 
 - [kOfxImageEffectPluginRenderThreadSafety](http://openfx.sourceforge.net/Documentation/1.3/ofxProgrammingReference.html#kOfxImageEffectPluginRenderThreadSafety) : This must be carefully set. If misused, then your plug-in might not be thread-safe.
@@ -155,11 +155,11 @@ Bear in mind that you as a plug-in do not need to set this to 1 since you can us
 
 The following behavior is expected:
 
-1) If a plugin returns an error during  kOfxActionLoad it should prior to returning clean up any global memory it will have allocated using the OFX memory suite. The plugin will then not show in the UI.
+1) If a plugin returns an error during  `kOfxActionLoad` it should prior to returning clean up any global memory it will have allocated using the OFX memory suite. The plugin will then not show in the UI.
 
-2) If a plugin returns an error during Describe it expects the host to call kOfxActionUnload and the plugin will not show up in the UI.
+2) If a plugin returns an error during Describe it expects the host to call `kOfxActionUnload` and the plugin will not show up in the UI.
 
-3) In all other cases plugin should release everything during the kOfxActionUnload. Otherwise during the system dynamic library destruction the OFX handles will probably be gone.
+3) In all other cases plugin should release everything during the `kOfxActionUnload`. Otherwise during the system dynamic library destruction the OFX handles will probably be gone.
 
 To create a group of plug-ins that will all show up under the same menu in the user interface, you need to set the kOfxImageEffectPluginPropGroupingproperty that is a string containing the menu group under which you want your plug-in appear, e.g: “Transform” or “Color/Transform”
 
@@ -167,20 +167,20 @@ To create a group of plug-ins that will all show up under the same menu in the u
 ### The plug-in object
 
 
-This is the main object allowing to bridge with the application. When implementing your plug-in you will want to derive the OFX::ImageEffect class. There are a bunch of virtual functions which are the actions the host application can call. (The functions I mentioned above).
+This is the main object allowing to bridge with the application. When implementing your plug-in you will want to derive the `OFX::ImageEffect` class. There are a bunch of virtual functions which are the actions the host application can call. (The functions I mentioned above).
 
-All communication occurs via an action handler which the mainEntryStr function in ofxsImageEffect.cpp.
+All communication occurs via an action handler which the `mainEntryStr` function in ofxsImageEffect.cpp.
 
-The constructor of the plug-in is here to fetch a pointer to all the parameters/clip you defined previously in the describe function of the factory. These pointers represent the “instantiated” version of those parameters/clip, whereas in the describe function well…you just described them so the host would instantiate them correctly. This is with those pointers that you can get/set values and query informations.
+The constructor of the plug-in is here to fetch a pointer to all the parameters/clip you defined previously in the `describe` function of the factory. These pointers represent the “instantiated” version of those parameters/clip, whereas in the describe function well…you just described them so the host would instantiate them correctly. This is with those pointers that you can get/set values and query informations.
 
 
-The output clip (sometimes called dstClip_ in our examples) represents the output image.
+The output clip (sometimes called `dstClip_` in our examples) represents the output image.
 
 The source clip represents the source image and this is from this object that you need to fetch the input image.
 
 If you were to have several input clips, then you would fetch the input images from each of your source clips.
 
-Some clips can be optional (such as a mask for example) and needs to be set so explicitly in the describe function of the factory.
+Some clips can be optional (such as a mask for example) and needs to be set so explicitly in the `describe` function of the factory.
 
 
 In the following I will vaguely re-explain the main actions that are generally implemented by a plug-in. Though for more detailed explanation and how to report errors in these functions please check the OpenFX specification which does a full coverage on them.
@@ -197,9 +197,9 @@ This function must return true if the effect in its current state will not apply
 
 When true then the rendering pipeline is much faster as the host just skips this plug-in from the compositing tree.
 
-The identityClip parameter must be set to a pointer of the input clip of which the effect is an identity of.
+The `identityClip` parameter must be set to a pointer of the input clip of which the effect is an identity of.
 
-The identityTime parameter must be set to the time at which the effect is an identity of the input clip.
+The `identityTime` parameter must be set to the time at which the effect is an identity of the input clip.
 
 For example a gain effect whose “Scale” parameter would be set to 1 would be an identity.
 
@@ -213,9 +213,9 @@ virtual void changedParam(const OFX::InstanceChangedArgs &args, const std::strin
 
 This function is called every time a parameter is changed. This function can be called either because you set the value of a parameter programmatically or because the user interacted with the parameter.
 
-the args.reason parameter will inform you from what this function was called.
+the `args.reason` parameter will inform you from what this function was called.
 
-For example if you had a button parameter, when the user would press it, it would call this function with the args.reason == eChangeUserEdit.
+For example if you had a button parameter, when the user would press it, it would call this function with the `args.reason == eChangeUserEdit`.
 
 
 This function is also a great place to show/hide and enable/disable other parameters according to special values of another parameter.
@@ -270,18 +270,18 @@ virtual void render(const OFX::RenderArguments &args) OVERRIDE FINAL;
 ```
 
 
-This is where the processing must be done. The args contain several parameters that define how the image should be rendered.
+This is where the processing must be done. The `args` contain several parameters that define how the image should be rendered.
 
-time: The time at which the render is taking place. This can be used to fetch the input images at the same time or at other times.
+`time`: The time at which the render is taking place. This can be used to fetch the input images at the same time or at other times.
 
-renderScale: When different than 1 this informs that the image is rendered at a lower resolution than the full resolution. For example this is used in Natron when the user zooms out. As a filter plug-in, this is merely an hint and doesn’t hold much value. On the other hand for a reader effect (such as the ones in openfx-io) this is clearly stating at which scale you should read the image. In this case you should explicitly downscale the image yourself (ONLY FOR READER PLUG-INS!!). If you don’t support downscaling the images, then in all the actions called by the host, you’re expected to check the render scale parameter and throw a kOfxStatFailed exception if the render scale is different than 1. This can in turn inform the host that you don’t support the downscaling of the images and it will take care of it for you.
+`renderScale`: When different than 1 this informs that the image is rendered at a lower resolution than the full resolution. For example this is used in Natron when the user zooms out. As a filter plug-in, this is merely an hint and doesn’t hold much value. On the other hand for a reader effect (such as the ones in openfx-io) this is clearly stating at which scale you should read the image. In this case you should explicitly downscale the image yourself (ONLY FOR READER PLUG-INS!!). If you don’t support downscaling the images, then in all the actions called by the host, you’re expected to check the render scale parameter and throw a kOfxStatFailed exception if the render scale is different than 1. This can in turn inform the host that you don’t support the downscaling of the images and it will take care of it for you.
 
-renderWindow: This is the portion of the image to render. If you specified that you support tiles in the describe function of the factory then it might not be the full region of definition of the image.
+`renderWindow`: This is the portion of the image to render. If you specified that you support tiles in the describe function of the factory then it might not be the full region of definition of the image.
 
 
-To fetch input images, call the fetchImage on the source clips at the desired time. You’re expected to check whether the input clip is connected before fetching the image (i.e: call getConnected() on the clip). A clip is connected in Natron when the arrow is connected to another effect.
+To fetch input images, call the `fetchImage` on the source clips at the desired time. You’re expected to check whether the input clip is connected before fetching the image (i.e: call `getConnected()` on the clip). A clip is connected in Natron when the arrow is connected to another effect.
 
-If you cannot use the input image for any reason (bad bit depth, bad components, etc…) then your expected to throw a significant exception to indicate that the render failed (kOfxErrBadFormat).
+If you cannot use the input image for any reason (bad bit depth, bad components, etc…) then your expected to throw a significant exception to indicate that the render failed (`kOfxErrBadFormat`).
 
 You can only fetch an image during the render action or the changedParam action
 
@@ -291,7 +291,7 @@ Generally a plug-in is better if it can handle arbitrary bit depths and image co
 For example in the Invert plug-in of the openfx-misc repository, the render function just instantiate the templated class ImageInverter with the good template parameters depending on the bit depth and the image components.
 
 
-In this example we use the processor object (ImageInverter) to do the rendering because it enables the multi-threading offered by the host, but we could clearly do the processing in the render function, though, it wouldn’t be multi-threaded (unless we would have set the kOfxImageEffectPluginPropHostFrameThreading property to 1).
+In this example we use the processor object (`ImageInverter`) to do the rendering because it enables the multi-threading offered by the host, but we could clearly do the processing in the render function, though, it wouldn’t be multi-threaded (unless we would have set the kOfxImageEffectPluginPropHostFrameThreading property to 1).
 
 #### The getTimeDomain action
 
@@ -312,7 +312,7 @@ virtual void getFramesNeeded(const OFX::FramesNeededArguments &args, OFX::Frames
 
 If you were to write a plug-in that needs images at different times to do its processing, e.g: a Retiming plug-in that would need the image at T – 1 and T + 1 in order to produce the image at frame T, you need to implement this action.
 
-This is called by the host to figure out what image you will need to render so it can pre-render them. You should in turn specify exactly what images will be fetched with the fetchImage(…) function in render. 
+This is called by the host to figure out what image you will need to render so it can pre-render them. You should in turn specify exactly what images will be fetched with the `fetchImage(…)` function in `render`. 
 
 Note that by default, when implementing a simple effect such as Invert, you only need the source image at the current time, the default implementation handles it for you so you don’t have to implement it.
 
@@ -321,16 +321,16 @@ Note that by default, when implementing a simple effect such as Invert, you only
 
 The host application can implement the multi-thread suite. Remember, a suite is a set of functions that a host can implement, offering some functionalities to the plug-in. In this case this suite is designed to offer SMP style multi-processing.
 
-The C++ processor class is just a wrapper around this suite so that it is easier for you, as a plug-in developer, to multi-thread your processing. You would need to derive the OFX::ImageProcessor to craft your own processor.
+The C++ processor class is just a wrapper around this suite so that it is easier for you, as a plug-in developer, to multi-thread your processing. You would need to derive the `OFX::ImageProcessor` to craft your own processor.
 
-The only function you have to override is the multiThreadProcessImages function. This is the core render function which renders an image rectangle for a single thread. You can cycle through all the examples for inspiration on how the processing is generally written, though the inner part of the pixel processing is really up to the plug-in developer.
+The only function you have to override is the `multiThreadProcessImages` function. This is the core render function which renders an image rectangle for a single thread. You can cycle through all the examples for inspiration on how the processing is generally written, though the inner part of the pixel processing is really up to the plug-in developer.
 
 
-Bear in mind that it is more efficient to get all the values from the parameters before calling the processor multithread function. In order to do that we generally fetch all the values we want in the render function (or more specifically in the setupAndProcess function) and then give it in parameter to the processor class.
+Bear in mind that it is more efficient to get all the values from the parameters before calling the processor multithread function. In order to do that we generally fetch all the values we want in the `render` function (or more specifically in the `setupAndProcess` function) and then give it in parameter to the processor class.
 
-The getValue function of a parameter can be quite expensive and it’s better to call it once if you can.
+The `getValue` function of a parameter can be quite expensive and it’s better to call it once if you can.
 
-Same applies for the fetchImage function.
+Same applies for the `fetchImage` function.
 
 
 # Walkthrough: The invert plug-in
@@ -357,7 +357,7 @@ namespace OFX
 }
 ```
 
-In the invert example, we made a function in the plug-in named getInvertPluginID, declared in Invert.h, defined in Invert.cpp and in that function we just instantiate our factory that we declared above:
+In the invert example, we made a function in the plug-in named `getInvertPluginID`, declared in Invert.h, defined in Invert.cpp and in that function we just instantiate our factory that we declared above:
 
 ```C++
 void getInvertPluginID(OFX::PluginFactoryArray &ids)
@@ -369,7 +369,7 @@ void getInvertPluginID(OFX::PluginFactoryArray &ids)
 
 The plug-in must be registered with its raw ID (the plug-in identifier for the host application) and its version. The host application can then sort the plug-ins by versions and try to avoid duplicates.
 
-Now that we have that small function, we need to define the InvertPluginFactory.
+Now that we have that small function, we need to define the `InvertPluginFactory`.
 
 
 ## The Factory
@@ -675,7 +675,7 @@ We’re now ready and set to talk about the plug-in class…
 ## The plug-in
 
 
-Your class should inherit the OFX::ImageEffect class which gives you access to a bunch of virtual functions to implement. Those functions represent the actions the host can call on your plug-in.
+Your class should inherit the `OFX::ImageEffect` class which gives you access to a bunch of virtual functions to implement. Those functions represent the actions the host can call on your plug-in.
 
 All actions of the plug-in have a default behaviour except the render action and generally you don’t need to implement all actions.
 
@@ -717,7 +717,7 @@ InvertPlugin(OfxImageEffectHandle handle)
 
 In the constructor, we fetch all  clips and parameters that we previously defined in the factory.
 
-At this point, if the plug-in would be instantiated from a project saved by a user with serialised values, all the parameters would already have their value restored by now. If you do not want a parameter to be persistent (i.e serialised) then call setIsPersistent(false) on the parameter descriptor in the describeInContext action.
+At this point, if the plug-in would be instantiated from a project saved by a user with serialised values, all the parameters would already have their value restored by now. If you do not want a parameter to be persistent (i.e serialised) then call `setIsPersistent(false)` on the parameter descriptor in the describeInContext action.
 
 
 ### The isIdentity action:
@@ -725,7 +725,7 @@ At this point, if the plug-in would be instantiated from a project saved by a us
 
 As a reminder, a plug-in is identity when it doesn’t transform in any way the source image. In our case if the R,G,B,A parameters are checked off, then our plug-in doesn’t do anything anymore. 
 
-So in the isIdentity action, we just check if at least one the parameters is checked. If not, then we can say we’re identity of the input clip at the same time that was given in parameter.
+So in the `isIdentity` action, we just check if at least one the parameters is checked. If not, then we can say we’re identity of the input clip at the same time that was given in parameter.
 
 
 ```C++
@@ -749,15 +749,15 @@ InvertPlugin::isIdentity(const IsIdentityArguments &args, Clip * &identityClip, 
 }
 ```
 
-Note here that we use the getValueAtTime() function on the parameters and not the getValue() function. We do this because those parameter animate and we want to fetch their exact value at the time given in parameter of the action.
+Note here that we use the `getValueAtTime()` function on the parameters and not the `getValue()` function. We do this because those parameter animate and we want to fetch their exact value at the time given in parameter of the action.
 
-If you were to call getValue() only, then the host would also call getValueAtTime() but it would take some overhead because it would need to also fetch the current time at which you called the function.
+If you were to call `getValue()` only, then the host would also call `getValueAtTime()` but it would take some overhead because it would need to also fetch the current time at which you called the function.
 
 
 So as a general rule of thumbs: 
 
-- Call getValueAtTime for parameters that animate
-- Call getValue for all parameters that do not animate
+- Call `getValueAtTime` for parameters that animate
+- Call `getValue` for all parameters that do not animate
 
 
 ### The changedClip action:
@@ -877,7 +877,7 @@ In this function we instantiate the processor that will do the job with the good
 
 We query the bit depth and the pixel components of the output clip and instantiate the processor with the template parameters according to the bit depth and the image components.
 
-We then can call the setupAndProcess function which will continue setting up the render.
+We then can call the `setupAndProcess` function which will continue setting up the render.
 
 ```C++
 void
@@ -944,31 +944,31 @@ InvertPlugin::setupAndProcess(InvertBase &processor, const OFX::RenderArguments 
 }
 ```
 
-First thing we do is fetching the output image in which we will render. If the pointer is NULL then we fail the render of course, there must be something terribly wrong in the host application for that to happen.
+First thing we do is fetching the output image in which we will render. If the pointer is `NULL` then we fail the render of course, there must be something terribly wrong in the host application for that to happen.
 
 We then again fetch the bit depth and the pixel components of the output image.
 
 
 Now we fetch the input image too. One thing we didn’t do here but that we should have done is checking whether the clip is actually connected before fetching the image. Some hosts return garbage image when the clip is disconnected. 
 
-In Natron we return a NULL image, but the plug-in should always check whether a non-optional input clip is connected before fetching its image.
+In Natron we return a `NULL` image, but the plug-in should always check whether a non-optional input clip is connected before fetching its image.
 
 
-If the image returned is NULL then you can do 2 possible things: render black and transparent yourself in the processor (that’s what we do in the invert plug-in) or fail the render and the host will probably render black on its own.
+If the image returned is `NULL` then you can do 2 possible things: render black and transparent yourself in the processor (that’s what we do in the invert plug-in) or fail the render and the host will probably render black on its own.
 
 
 The next thing we do is checking that the input image and output image bit depths and components match. Remember that in the describe function we set the  [kOfxImageEffectPropSupportsMultipleClipPARs](http://openfx.sourceforge.net/Documentation/1.3/ofxProgrammingReference.html#kOfxImageEffectPropSupportsMultipleClipPARs) and [kOfxImageEffectPropSupportsMultipleClipDepths](http://openfx.sourceforge.net/Documentation/1.3/ofxProgrammingReference.html#kOfxImageEffectPropSupportsMultipleClipDepths) properties to false, indicating that we expect the input and output images to have the same properties.
 
 
-Now depending on the context we can also fetch our mask. If the mask is NULL because it is not connected, this not an issue: this is an optional input and your processing code should take into account the fact that this mask might not exist.
+Now depending on the context we can also fetch our mask. If the mask is `NULL` because it is not connected, this not an issue: this is an optional input and your processing code should take into account the fact that this mask might not exist.
 
 
-We then fetch all the values from the parameters that will have effect on the processing code and pass them to the processor in the setValues(…) function that we created. getValue() and getValueAtTime() can be expensive, hence it is better to call them now and once than in the processor class which will be multi-threaded hence duplicating the API calls.
+We then fetch all the values from the parameters that will have effect on the processing code and pass them to the processor in the `setValues(…)` function that we created. `getValue()` and `getValueAtTime()` can be expensive, hence it is better to call them now and once than in the processor class which will be multi-threaded hence duplicating the API calls.
 
 Don’t forget to set the src and dst image pointers to the processor as well as the render window. At this point you’re ready to call the process() function. This function will ask the host to launch multiple threads to render the code inside the processor class. This is a blocking call and will return only when all threads are finished rendering.
 
 
-Note that it is FORBIDDEN to set values of parameters (i.e: calling setValue() and setValueAtTime()) in the render action. If you were to update some parameters after your render call then this is not the place to do so.
+Note that it is FORBIDDEN to set values of parameters (i.e: calling `setValue()` and `setValueAtTime()`) in the render action. If you were to update some parameters after your render call then this is not the place to do so.
 
 Reminder from [the spec](http://openfx.sourceforge.net/Documentation/1.3/Reference/ch09s11.html):
 
@@ -998,9 +998,9 @@ The only relevant function in the processor is the…
 ### multiThreadProcessImages function:
 
 
-In the invert plug-in we do a special thing here: we template a new function named process() with the parameters of the plug-in (process red, process green, process blue, process alpha). The reason we do that is that it creates very well optimised code thanks to the compiler.
+In the invert plug-in we do a special thing here: we template a new function named `process()` with the parameters of the plug-in (process red, process green, process blue, process alpha). The reason we do that is that it creates very well optimised code thanks to the compiler.
 
-So here the interesting function in the Invert example is actually the process function….
+So here the interesting function in the Invert example is actually the `process` function….
 
 ```C++
 template
@@ -1035,19 +1035,19 @@ template
 ```
 
 
-This function takes in parameter for 1 thread what portion of the image it should render (procWindow). Typically the more threads the end-user computer has, the smaller the procWindow will be. 
+This function takes in parameter for 1 thread what portion of the image it should render (`procWindow`). Typically the more threads the end-user computer has, the smaller the `procWindow` will be. 
 
-This function will be called by the host with new threads  it has launched using the multi-thread suite. That’s exactly what does the processor.process() function in the setupAndProcess code.
+This function will be called by the host with new threads  it has launched using the multi-thread suite. That’s exactly what does the `processor.process()` function in the `setupAndProcess` code.
 
 Make sure that the code in this function can be well multi-threaded and doesn’t require much synchronisation overhead between the threads, in which case you would be better off doing that processing directly in the render function without requiring launching new threads.
 
 
 In this example we just loop over the scan lines first and the over each pixel in a scan-line. 
 
-At each loop, we check whether we should abort processing. If the function abort() returns true then we must cancel processing; this can be due to user interaction and generally returning the fastest possible ensures that the user can have responsive interaction and image renders.
+At each loop, we check whether we should abort processing. If the function `abort()` returns true then we must cancel processing; this can be due to user interaction and generally returning the fastest possible ensures that the user can have responsive interaction and image renders.
 
 
-We then use the ofxsUnPremult and ofxsPremultMaskMixPix to actually do the processing. These are functions that we created in the SupportExt repository  which helps us to write processors.  We created them because most of the processors across different plug-ins share a good amount of code and factorizing that into unique functions is easier to maintain. Plus improving one of the function, improves all plug-ins at once.
+We then use the `ofxsUnPremult` and `ofxsPremultMaskMixPix` to actually do the processing. These are functions that we created in the SupportExt repository  which helps us to write processors.  We created them because most of the processors across different plug-ins share a good amount of code and factorizing that into unique functions is easier to maintain. Plus improving one of the function, improves all plug-ins at once.
 
 
 We’re done here for the walkthrough of the Invert plug-in.
