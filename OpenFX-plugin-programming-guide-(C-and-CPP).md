@@ -19,7 +19,7 @@ I’ll skip all the details regarding packaging of OpenFX pug-ins and the philos
 
 OpenFX is in under the hood just a protocol for a plug-in and a host application to help communicate.
 
-They do so with a C API using blind handles and properties which are uniquely identified by names, which all begins with kOfx* . The reason why C language is used is because the C++ API is sensitive to compiler versions.A plugin compiled using the base C API will work fine in Natron, this is about documenting the C++ wrapper to develop plugin for Natron.
+They do so with a C API using blind handles and properties which are uniquely identified by names, which all begins with kOfx* . The reason why C language is used is because the C++ API is sensitive to compiler versions.A plugin compiled using the base C API will work fine in Natron, this is about documenting the C++ wrapper to develop plugin for Natron.
 
 To help using this API, the official guys from the OpenFX association have made a C++ wrapper around it so it is easier to use. The wrapper on the plug-in side is called the Support layer and the one on the Host side (the application, e.g: Natron) is called the HostSupport layer.
 
@@ -31,7 +31,7 @@ The official repository of the OpenFX association can be found here: https://git
 The repository the Natron dev team maintains can be found here: https://github.com/devernay/openfx
 
 
-On this repository you will find the 2 laye`rs mentioned above in separate folders with their respective names.
+On this repository you will find the 2 layers mentioned above in separate folders with their respective names.
 
 The Examples directory contains OpenFX plug-in examples which were programmed using directly the C API (thus not using the Support layer).
 
