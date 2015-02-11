@@ -965,10 +965,10 @@ Setting Parameters
 Plugins are free to set parameters in limited set of circumstances, typically relating to user interaction. You can only set parameters in the following actions passed to the plug-in’s main entry function…
 
 - The Create Instance Action
-- The The Begin Instance Changed Action
-- The The Instance Changed Action
-- The The End Instance Changed Action
-- The The Sync Private Data Action
+- The Begin Instance Changed Action
+- The Instance Changed Action
+- The End Instance Changed Action
+- The Sync Private Data Action
 
 
 ## The processor
