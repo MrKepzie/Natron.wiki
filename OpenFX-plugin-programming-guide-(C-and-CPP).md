@@ -188,7 +188,9 @@ In the following I will vaguely re-explain the main actions that are generally i
 
 #### The isIdentity action
 
+```C++
 virtual bool isIdentity(const IsIdentityArguments &args, Clip * &identityClip, double &identityTime) OVERRIDE FINAL
+```
 
 
 This function must return true if the effect in its current state will not apply any change to the source image. This is called by the host to determine whether a call to the render action is necessary or not.
@@ -204,7 +206,9 @@ For example a gain effect whose “Scale” parameter would be set to 1 would be
 
 #### The changedParam action
 
+```C++
 virtual void changedParam(const OFX::InstanceChangedArgs &args, const std::string &paramName) OVERRIDE FINAL;
+```
 
 
 This function is called every time a parameter is changed. This function can be called either because you set the value of a parameter programmatically or because the user interacted with the parameter.
@@ -223,7 +227,9 @@ This is also where parameter writing is supposed to be done. For example one can
 
 #### The getRegionOfDefinition action
 
+```C++
 virtual bool getRegionOfDefinition(const OFX::RegionOfDefinitionArguments &args, OfxRectD &rod) OVERRIDE FINAL;
+```
 
 
 This is called by the host to determine the size of the image (or region of definition) produced by this effect.
@@ -235,7 +241,9 @@ On the other hand, a crop effect would return the size of the crop area as its r
 
 #### The getRegionsOfInterest action
 
+```C++
 virtual void getRegionsOfInterest(const OFX::RegionsOfInterestArguments &args, OFX::RegionOfInterestSetter &rois) OVERRIDE FINAL;
+```
 
 
 Even though the name is close to the getRegionOfDefinition action, it doesn’t serve the same purpose at all!
@@ -245,7 +253,9 @@ This function is called by the host before the render action is called. This is 
 
 #### The getClipPreferences action
 
+```C++
 virtual void getClipPreferences(ClipPreferencesSetter &clipPreferences) OVERRIDE FINAL;
+```
 
 
 You rarely need to implement this action. This action is called by the host to allow the effect to perform modifications of the state of the clip, such as its premultiplication (is the image premultiplied or not?) or the image components (is it alpha, RGB or RGBA?) or image bit depth (is it byte, short or float ?)
@@ -255,7 +265,9 @@ For example the shuffle plug-ins uses it when the users chooses different output
 
 #### The render action
 
+```C++
 virtual void render(const OFX::RenderArguments &args) OVERRIDE FINAL;
+```
 
 
 This is where the processing must be done. The args contain several parameters that define how the image should be rendered.
@@ -283,7 +295,9 @@ In this example we use the processor object (ImageInverter) to do the rendering 
 
 #### The getTimeDomain action
 
+```C++
 virtual bool getTimeDomain(OfxRangeD &range) OVERRIDE FINAL;
+```
 
 This action is called by the host to figure out what is the frame range over which the plug-in has an effect. For instance a Reader plug-in would return the length of the image sequence, or a rectangle generator could return a firstFrame-lastFrame pair.
 
@@ -292,7 +306,9 @@ Note that in most cases, the default implementation is fine, which is to have ef
 
 #### The getFramesNeeded action
 
+```C++
 virtual void getFramesNeeded(const OFX::FramesNeededArguments &args, OFX::FramesNeededSetter &frames) OVERRIDE FINAL;
+```
 
 If you were to write a plug-in that needs images at different times to do its processing, e.g: a Retiming plug-in that would need the image at T – 1 and T + 1 in order to produce the image at frame T, you need to implement this action.
 
