@@ -667,9 +667,7 @@ All actions of the plug-in have a default behaviour except the render action and
 In the Invert plug-in, we only needed to implement 3 actions:
 
 - The render action
-
 - The isIdentity action
-
 - the changed clip action
 
 
@@ -743,7 +741,6 @@ If you were to call getValue() only, then the host would also call getValueAtTim
 So as a general rule of thumbs: 
 
 - Call getValueAtTime for parameters that animate
-
 - Call getValue for all parameters that do not animate
 
 
@@ -976,11 +973,7 @@ Plugins are free to set parameters in limited set of circumstances, typically re
 This class is actually decomposed in 2 classes: 
 
 
-- A base class, which is used by the plug-in in setupAndProcess and avoids templating everything where we pass the processor in arguments.
-
-This base class only holds the setters and getters for parameters values and images pointers.
-
-
+- A base class, which is used by the plug-in in setupAndProcess and avoids templating everything where we pass the processor in arguments. This base class only holds the setters and getters for parameters values and images pointers.
 - A derived class which is templated by the bit depth (the pixel type here: unsigned char,unsigned short or float), the number of components and the maximum value for that bit depth.
 
 
