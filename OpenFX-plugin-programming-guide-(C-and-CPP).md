@@ -124,21 +124,19 @@ It basically serves 3 purposes:
 
 Instantiating the plug-in object.
 
-Declaring some parameters/clips: This is done in the describeInContext function. The parameters are what the user *could* (generally can, but not if they are hidden/disabled) interact with in the user interface. They are several types of parameters and they are quite well described in the specification:
-
-http://openfx.sourceforge.net/Documentation/1.3/ofxProgrammingReference.html#ParametersChapter . What you can control is whether the user can animate them, their name, default value, etc… Please check out the examples in the openfx-misc for implementation details.
+Declaring some parameters/clips: This is done in the describeInContext function. The parameters are what the user *could* (generally can, but not if they are hidden/disabled) interact with in the user interface. They are several types of parameters and they are quite well described in the [OpenFX specification](http://openfx.sourceforge.net/Documentation/1.3/ofxProgrammingReference.html#ParametersChapter) . What you can control is whether the user can animate them, their name, default value, etc… Please check out the examples in the openfx-misc for implementation details.
 
 The clips are the objects that refer the input images (in Natron a clip is the arrow between 2 nodes). This is a view of the plug-in of another input plug-in. The plug-in must always define an output clip: This is where the output image of this plug-in will be defined.
 
 
 Declaring some properties of the plug-in to the host application. This is done in the describe function. This is where the plug-in defines its name, which bit depths it can support,, whether it can support multi-resolution images, whether it will need fetching images at different times, whether it supports interlaced images, whether it supports multi-threading…. etc
 
-See the invert plug-in describe function here https://github.com/devernay/openfx-misc/blob/master/Invert/Invert.cpp for an example of the function.
+See the [invert plug-in describe function](https://github.com/devernay/openfx-misc/blob/master/Invert/Invert.cpp) for an example of the function.
 
 All properties defined in the describe function are well covered by the OpenFX specification though some need some extra caution:
 
 
-- kOfxImageEffectPluginRenderThreadSafety : This must be carefully set. If misused, then your plug-in might not be thread-safe.
+- [kOfxImageEffectPluginRenderThreadSafety](http://openfx.sourceforge.net/Documentation/1.3/ofxProgrammingReference.html#kOfxImageEffectPluginRenderThreadSafety) : This must be carefully set. If misused, then your plug-in might not be thread-safe.
 
 Unsafe means that all instances of the same plug-in can only have 1 render-thread at once: they will all be synchronised.
 
@@ -146,14 +144,14 @@ InstanceSafe means that an instance can only have 1 render thread at a time, tho
 
 FullySafe indicating that any instance of a plug-in can have multiple render threads running simultaneously.
 
-On top of that the plug-in can also set the property kOfxImageEffectPluginPropHostFrameThreading : When set to 1, and if the thread-safety of the plug-in permits, the host will slice the render window and call it with several threads instead of calling the render function with only 1 thread.
+On top of that the plug-in can also set the property [kOfxImageEffectPluginPropHostFrameThreading](http://openfx.sourceforge.net/Documentation/1.3/ofxProgrammingReference.html#kOfxImageEffectPluginPropHostFrameThreading) : When set to 1, and if the thread-safety of the plug-in permits, the host will slice the render window and call it with several threads instead of calling the render function with only 1 thread.
 
 Bear in mind that you as a plug-in do not need to set this to 1 since you can use the multi-thread suite and do the multi-threading yourself. This suite also includes locking abilities allowing you to properly control the thread-safety of your plug-in.
 
-- kOfxImageEffectPropSupportsMultiResolution : When set to 1 that means your plug-in is expected to work with arbitrary image rectangles in input and output and they may not necessarily be the same.
+- [kOfxImageEffectPropSupportsMultiResolution](http://openfx.sourceforge.net/Documentation/1.3/ofxProgrammingReference.html#kOfxImageEffectPropSupportsMultiResolution) : When set to 1 that means your plug-in is expected to work with arbitrary image rectangles in input and output and they may not necessarily be the same.
 
 
-- kOfxImageEffectPropSupportsTiles : When set to 1 that means your plug-in is expected to work with images that are not the “full image” but just a sub-rectangle of the full image. Any per-pixel process is a candidate for this
+- [kOfxImageEffectPropSupportsTiles](http://openfx.sourceforge.net/Documentation/1.3/ofxProgrammingReference.html#kOfxImageEffectPropSupportsTiles) : When set to 1 that means your plug-in is expected to work with images that are not the “full image” but just a sub-rectangle of the full image. Any per-pixel process is a candidate for this
 
 The following behavior is expected:
 
@@ -370,11 +368,11 @@ mDeclarePluginFactory(InvertPluginFactory, {}, {});
 
 That macro just declares the class and its virtual functions. The virtual functions are the actions that a host can call on the factory, they are:
 
-- The load action
-- The unload action
-- The describe action
-- The describe in context action
-- The create instance action
+- [The load action](http://openfx.sourceforge.net/Documentation/1.3/ofxProgrammingReference.html#kOfxActionLoad)
+- [The unload action](http://openfx.sourceforge.net/Documentation/1.3/ofxProgrammingReference.html#kOfxActionUnload)
+- [The describe action](http://openfx.sourceforge.net/Documentation/1.3/ofxProgrammingReference.html#kOfxActionDescribe)
+- [The describe in context action](http://openfx.sourceforge.net/Documentation/1.3/ofxProgrammingReference.html#kOfxImageEffectActionDescribeInContext)
+- [The create instance action](http://openfx.sourceforge.net/Documentation/1.3/ofxProgrammingReference.html#kOfxActionCreateInstance)
 
 ```C++
 #define mDeclarePluginFactory(CLASS, LOADFUNCDEF, UNLOADFUNCDEF) \
@@ -478,15 +476,15 @@ The last remaining flags are very important as they define how the render action
 
 I’ll just provide links to the original definition of these flags as they are very well described in the official spec:
 
-- kOfxImageEffectPluginPropSingleInstance (Defaults to false)
-- kOfxImageEffectPluginPropHostFrameThreading (Defaults to true)
-- kOfxImageEffectPropSupportsMultiResolution (Defaults to true)
-- kOfxImageEffectPropSupportsTiles (Defaults to true)
-- kOfxImageEffectPropTemporalClipAccess (Defaults to false)
-- kOfxImageEffectPluginPropFieldRenderTwiceAlways (Defaults to true)
-- kOfxImageEffectPropSupportsMultipleClipPARs (Defaults to false) 
-- kOfxImageEffectPropSupportsMultipleClipDepths (Defaults to false)
-- kOfxImageEffectPluginRenderThreadSafety (Defaults to instance safe: any instance can have a single “render” call at any one time.)
+- [kOfxImageEffectPluginPropSingleInstance](http://openfx.sourceforge.net/Documentation/1.3/ofxProgrammingReference.html#kOfxImageEffectPluginPropSingleInstance) (Defaults to false)
+- [kOfxImageEffectPluginPropHostFrameThreading](http://openfx.sourceforge.net/Documentation/1.3/ofxProgrammingReference.html#kOfxImageEffectPluginPropHostFrameThreading) (Defaults to true)
+- [kOfxImageEffectPropSupportsMultiResolution](http://openfx.sourceforge.net/Documentation/1.3/ofxProgrammingReference.html#kOfxImageEffectPropSupportsMultiResolution) (Defaults to true)
+- [kOfxImageEffectPropSupportsTiles](http://openfx.sourceforge.net/Documentation/1.3/ofxProgrammingReference.html#kOfxImageEffectPropSupportsTiles) (Defaults to true)
+- [kOfxImageEffectPropTemporalClipAccess](http://openfx.sourceforge.net/Documentation/1.3/ofxProgrammingReference.html#kOfxImageEffectPropTemporalClipAccess) (Defaults to false)
+- [kOfxImageEffectPluginPropFieldRenderTwiceAlways](http://openfx.sourceforge.net/Documentation/1.3/ofxProgrammingReference.html#kOfxImageEffectPluginPropFieldRenderTwiceAlways) (Defaults to true)
+- [kOfxImageEffectPropSupportsMultipleClipPARs](http://openfx.sourceforge.net/Documentation/1.3/ofxProgrammingReference.html#kOfxImageEffectPropSupportsMultipleClipPARs) (Defaults to false) 
+- [kOfxImageEffectPropSupportsMultipleClipDepths](http://openfx.sourceforge.net/Documentation/1.3/ofxProgrammingReference.html#kOfxImageEffectPropSupportsMultipleClipDepths) (Defaults to false)
+- [kOfxImageEffectPluginRenderThreadSafety](http://openfx.sourceforge.net/Documentation/1.3/ofxProgrammingReference.html#kOfxImageEffectPluginRenderThreadSafety) (Defaults to instance safe: any instance can have a single “render” call at any one time.)
 
 The really tricky flags are:
 
@@ -946,7 +944,7 @@ In Natron we return a NULL image, but the plug-in should always check whether a 
 If the image returned is NULL then you can do 2 possible things: render black and transparent yourself in the processor (that’s what we do in the invert plug-in) or fail the render and the host will probably render black on its own.
 
 
-The next thing we do is checking that the input image and output image bit depths and components match. Remember that in the describe function we set the  kOfxImageEffectPropSupportsMultipleClipPARs and kOfxImageEffectPropSupportsMultipleClipDepths properties to false, indicating that we expect the input and output images to have the same properties.
+The next thing we do is checking that the input image and output image bit depths and components match. Remember that in the describe function we set the  [kOfxImageEffectPropSupportsMultipleClipPARs](http://openfx.sourceforge.net/Documentation/1.3/ofxProgrammingReference.html#kOfxImageEffectPropSupportsMultipleClipPARs) and [kOfxImageEffectPropSupportsMultipleClipDepths](http://openfx.sourceforge.net/Documentation/1.3/ofxProgrammingReference.html#kOfxImageEffectPropSupportsMultipleClipDepths) properties to false, indicating that we expect the input and output images to have the same properties.
 
 
 Now depending on the context we can also fetch our mask. If the mask is NULL because it is not connected, this not an issue: this is an optional input and your processing code should take into account the fact that this mask might not exist.
