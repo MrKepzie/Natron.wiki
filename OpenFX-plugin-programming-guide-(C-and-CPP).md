@@ -122,14 +122,28 @@ The last class is not mandatory and one could also do the rendering in the plug-
 
 It basically serves 3 purposes:
 
-Instantiating the plug-in object.
+- Instantiating the plug-in object (the Create Instance action)
+- Declaring some properties of the plug-in to the host application (the Describe In Context action)
+- Declaring some parameters/clips (the Describe action)
 
-Declaring some parameters/clips: This is done in the `describeInContext` function. The parameters are what the user *could* (generally can, but not if they are hidden/disabled) interact with in the user interface. They are several types of parameters and they are quite well described in the [OpenFX specification](http://openfx.sourceforge.net/Documentation/1.3/ofxProgrammingReference.html#ParametersChapter). What you can control is whether the user can animate them, their name, default value, etc… Please check out the examples in the openfx-misc for implementation details.
+
+#### The Create Instance action
+
+An instance of our plug-in class is created in the factory's `createInstance` function.
+
+
+#### The Describe In Context action
+
+The plug-in parameters and clips are declared in the factory's `describeInContext` function.
+
+The parameters are what the user *could* (generally can, but not if they are hidden/disabled) interact with in the user interface. They are several types of parameters and they are quite well described in the [OpenFX specification](http://openfx.sourceforge.net/Documentation/1.3/ofxProgrammingReference.html#ParametersChapter). What you can control is whether the user can animate them, their name, default value, etc… Please check out the examples in the openfx-misc for implementation details.
 
 The clips are the objects that refer the input images (in Natron a clip is the arrow between 2 nodes). This is a view of the plug-in of another input plug-in. The plug-in must always define an output clip: This is where the output image of this plug-in will be defined.
 
 
-Declaring some properties of the plug-in to the host application. This is done in the `describe` function. This is where the plug-in defines its name, which bit depths it can support,, whether it can support multi-resolution images, whether it will need fetching images at different times, whether it supports interlaced images, whether it supports multi-threading…. etc
+#### The Describe action
+
+Plugin properties regarding the usage by the host application are declared in the factory's `describe` function. This is where the plug-in defines its name, which bit depths it can support,, whether it can support multi-resolution images, whether it will need fetching images at different times, whether it supports interlaced images, whether it supports multi-threading…. etc
 
 See the [invert plug-in describe function](https://github.com/devernay/openfx-misc/blob/master/Invert/Invert.cpp) for an example of the function.
 
