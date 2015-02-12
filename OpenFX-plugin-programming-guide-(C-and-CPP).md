@@ -149,31 +149,27 @@ See the [invert plug-in describe function](https://github.com/devernay/openfx-mi
 
 All properties defined in the `describe` function are well covered by the OpenFX specification though some need some extra caution:
 
-
 - [kOfxImageEffectPluginRenderThreadSafety](http://openfx.sourceforge.net/Documentation/1.3/ofxProgrammingReference.html#kOfxImageEffectPluginRenderThreadSafety) : This must be carefully set. If misused, then your plug-in might not be thread-safe.
 
-Unsafe means that all instances of the same plug-in can only have 1 render-thread at once: they will all be synchronised.
+  Unsafe means that all instances of the same plug-in can only have 1 render-thread at once: they will all be synchronised.
 
-InstanceSafe means that an instance can only have 1 render thread at a time, though several instances do not need special synchronisation.
+  InstanceSafe means that an instance can only have 1 render thread at a time, though several instances do not need special synchronisation.
 
-FullySafe indicating that any instance of a plug-in can have multiple render threads running simultaneously.
+  FullySafe indicating that any instance of a plug-in can have multiple render threads running simultaneously.
 
-On top of that the plug-in can also set the property [kOfxImageEffectPluginPropHostFrameThreading](http://openfx.sourceforge.net/Documentation/1.3/ofxProgrammingReference.html#kOfxImageEffectPluginPropHostFrameThreading) : When set to 1, and if the thread-safety of the plug-in permits, the host will slice the render window and call it with several threads instead of calling the render function with only 1 thread.
+  On top of that the plug-in can also set the property [kOfxImageEffectPluginPropHostFrameThreading](http://openfx.sourceforge.net/Documentation/1.3/ofxProgrammingReference.html#kOfxImageEffectPluginPropHostFrameThreading) : When set to 1, and if the thread-safety of the plug-in permits, the host will slice the render window and call it with several threads instead of calling the render function with only 1 thread.
 
-Bear in mind that you as a plug-in do not need to set this to 1 since you can use the multi-thread suite and do the multi-threading yourself. This suite also includes locking abilities allowing you to properly control the thread-safety of your plug-in.
+  Bear in mind that you as a plug-in do not need to set this to 1 since you can use the multi-thread suite and do the multi-threading yourself. This suite also includes locking abilities allowing you to properly control the thread-safety of your plug-in.
 
 - [kOfxImageEffectPropSupportsMultiResolution](http://openfx.sourceforge.net/Documentation/1.3/ofxProgrammingReference.html#kOfxImageEffectPropSupportsMultiResolution) : When set to 1 that means your plug-in is expected to work with arbitrary image rectangles in input and output and they may not necessarily be the same.
-
 
 - [kOfxImageEffectPropSupportsTiles](http://openfx.sourceforge.net/Documentation/1.3/ofxProgrammingReference.html#kOfxImageEffectPropSupportsTiles) : When set to 1 that means your plug-in is expected to work with images that are not the “full image” but just a sub-rectangle of the full image. Any per-pixel process is a candidate for this
 
 The following behavior is expected:
 
-1) If a plugin returns an error during  `kOfxActionLoad` it should prior to returning clean up any global memory it will have allocated using the OFX memory suite. The plugin will then not show in the UI.
-
-2) If a plugin returns an error during Describe it expects the host to call `kOfxActionUnload` and the plugin will not show up in the UI.
-
-3) In all other cases plugin should release everything during the `kOfxActionUnload`. Otherwise during the system dynamic library destruction the OFX handles will probably be gone.
+1. If a plugin returns an error during  `kOfxActionLoad` it should prior to returning clean up any global memory it will have allocated using the OFX memory suite. The plugin will then not show in the UI.
+2. If a plugin returns an error during Describe it expects the host to call `kOfxActionUnload` and the plugin will not show up in the UI.
+3. In all other cases plugin should release everything during the `kOfxActionUnload`. Otherwise during the system dynamic library destruction the OFX handles will probably be gone.
 
 To create a group of plug-ins that will all show up under the same menu in the user interface, you need to set the kOfxImageEffectPluginPropGroupingproperty that is a string containing the menu group under which you want your plug-in appear, e.g: “Transform” or “Color/Transform”
 
