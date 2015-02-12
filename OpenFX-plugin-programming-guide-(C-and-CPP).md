@@ -123,8 +123,8 @@ The last class is not mandatory and one could also do the rendering in the plug-
 It basically serves 3 purposes:
 
 - Instantiating the plug-in object (the Create Instance action)
-- Declaring some properties of the plug-in to the host application (the Describe In Context action)
-- Declaring some parameters/clips (the Describe action)
+- Declaring some parameters/clips (the Describe In Context action)
+- Declaring some properties of the plug-in to the host application (the Describe action)
 
 
 #### The Create Instance action
