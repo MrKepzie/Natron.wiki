@@ -59,7 +59,7 @@ KNN matting:
 For a comparison of matting methods:
 <http://www.alphamatting.com/>
 
-## GodRays (use Transform's motion blur on the same image)
+## God Rays / Directional blur
 
 ## Frameblender
 
