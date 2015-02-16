@@ -1,8 +1,8 @@
-This page contains ideas for development projects that are in the todo list of the Natron developers. 
+This page contains ideas for development projects to be part of Google Summer of Code 2015. 
 
 There are two main parts:
-- things that have to be done in the main application (called the host)
-- pOpenFX plugins that have to be developped
+- things that have to be done in the main application (called the host), which require skills in Qt and C++.
+- OpenFX plugins that have to be developped, which require skills in C++, computer graphics and image processing.
 
 # Natron host
 
@@ -28,15 +28,18 @@ Retiming uses the optical flow from and to the next image to compute an intermed
 - Lens distortion and convertion from/to polar coordinates are easy to implement once these tools are available.
 - Shutter unrolling is used to correct images taken with a rolling shutter camera (such as most CMOS-based cameras, including RED). In these images, each line is taken at a different time, causing deformation artifacts. Shutter unrolling consists in using the optical flow to generate a virtual image taken with a global shutter.
 
-Pixel pushing may be implemented by drawing a warped mesh.
+Pixel pushing may be implemented by drawing a warped mesh. A triangular mesh renderer has to be used (either an existing one with a compatible open-source licence, or one has to be written).
 
 Corresponding Nuke nodes: Oflow, Kronos, Vectorblur, GridWarp, SplineMorph, LensDistortion, RollingShutter...
 
 ## Zdefocus
 
-## GMic meta-plugin
+The goal of depth-dependent defocus is, given a depth image and a all-in-focus color image, to blur each piel in the color image depending on its depth. Many algorithms are available in the litterature have been proposed, but some of them produced coarse approximations of the result. The implementation in Natron should at least handle correctly occlusions by foreground objects.
 
-Work was started <https://github.com/MrKepzie/openfx-gmic> on writing a [GMic](http://gmic.eu/) meta-plugin, which should contain hundreds of plugins similar to what is available in GIMP's GMIC plugin. This work is available here: 
+## G'MIC meta-plugin
+
+Work was started <https://github.com/MrKepzie/openfx-gmic> on writing a [G'MIC](http://gmic.eu/) meta-plugin, which should contain hundreds of plugins similar to what is available in GIMP's G'MIC plugin. There is also an interactive application with G'MIC, called ZArt, which implements a reduced number of effects.
+Maybe we should start with the plugins implemented by ZArt first.
  
 ## ReGrain
 
