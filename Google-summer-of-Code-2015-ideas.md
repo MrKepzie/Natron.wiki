@@ -28,26 +28,36 @@ Retiming uses the optical flow from and to the next image to compute an intermed
 - Lens distortion and convertion from/to polar coordinates are easy to implement once these tools are available.
 - Shutter unrolling is used to correct images taken with a rolling shutter camera (such as most CMOS-based cameras, including RED). In these images, each line is taken at a different time, causing deformation artifacts. Shutter unrolling consists in using the optical flow to generate a virtual image taken with a global shutter.
 
+Pixel pushing may be implemented by drawing a warped mesh.
+
 Corresponding Nuke nodes: Oflow, Kronos, Vectorblur, GridWarp, SplineMorph, LensDistortion, RollingShutter...
 
 ## Zdefocus
 
-## GMic plugin
+## GMic meta-plugin
 
+Work was started <https://github.com/MrKepzie/openfx-gmic> on writing a [GMic](http://gmic.eu/) meta-plugin, which should contain hundreds of plugins similar to what is available in GIMP's GMIC plugin. This work is available here: 
+ 
 ## ReGrain
 
 ## Automatic matting without screen
 
-http://www.wisdom.weizmann.ac.il/~levina/papers/Matting-Levin-Lischinski-Weiss-PAMI.pdf
+<http://www.wisdom.weizmann.ac.il/~levina/papers/Matting-Levin-Lischinski-Weiss-PAMI.pdf>
 
-http://www.wisdom.weizmann.ac.il/~levina/papers/Matting-Levin-Lischinski-Weiss-CVPR06.pdf
+<http://www.wisdom.weizmann.ac.il/~levina/papers/Matting-Levin-Lischinski-Weiss-CVPR06.pdf>
 
-Matlab code available: http://people.csail.mit.edu/alevin/matting.tar.gz
+Matlab code available: <http://people.csail.mit.edu/alevin/matting.tar.gz>
 
 Eduardo S. L. Gastal and Manuel M. Oliveira, Shared Sampling for Real-Time Alpha Matting, Eurographics, 2010
 
 KNN matting:
-http://dingzeyu.li/projects/knn/index.html
+<http://dingzeyu.li/projects/knn/index.html>
 
 For a comparison of matting methods:
-http://www.alphamatting.com/
+<http://www.alphamatting.com/>
+
+## GodRays (use Transform's motion blur on the same image)
+
+## Frameblender
+
+## Convolve
