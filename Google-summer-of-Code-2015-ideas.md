@@ -20,6 +20,19 @@ There are two main parts:
 
 # OpenFX plugins
 
+## State-of-the-art multiscale image sampler
+
+As of now, the image/texture samplers implemented in Natron do not take into account scaling or distortion effects. A consequence is that the transform nodes may produce aliasing artifacts when downscaling by a factor of 2 or more.
+
+There are several solutions to this problem:
+
+* Trilinear mipmapping (as implemented by OpenGL) still produces artifacts when scaling is anisotropic (i.e. the scaling factor is different along two directions)
+* [Feline (McCormack, 1999)](http://www.hpl.hp.com/techreports/Compaq-DEC/WRL-99-1.pdf), which is close to what is proposed in [OpenGL's anisotropic texture filter](http://www.opengl.org/registry/specs/EXT/texture_filter_anisotropic.txt) is probably 4-5 times slower than mipmapping, but produces less artifacts
+* [EWA (Heckbert 1989)](https://www.cs.cmu.edu/~ph/texfund/texfund.pdf) would give the highest quality, but is probably 20 times slower than mipmapping.
+
+A sample implementation of the three methods is given in [Mesa 3D](http://mesa3d.org/)'s [software rasterizer, src/mesa/swrast/s_texfilter.c](http://cgit.freedesktop.org/mesa/mesa/tree/src/mesa/swrast/s_texfilter.c).
+
+
 ## Retiming / Warping / Distortion / Motion blur / Shutter unrolling
 - All these functionalities require the same basic tool: given a displacement function D(x,y) defined at each pixel (x,y) in the image, giving the displacement in pixels to apply at that point, compute the displaced image (this is sometimes called "pushing pixels").
 Retiming uses the optical flow from and to the next image to compute an intermediate image by blending "pushed" images.
@@ -62,6 +75,8 @@ For a comparison of matting methods:
 ## Other plugins
 
 Here is a non-exhaustive list of missing plugins in Natron. Some may be easy to implement, some may be much harder.
+
+### Text
 
 ### God Rays
 
