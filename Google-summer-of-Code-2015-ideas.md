@@ -84,10 +84,6 @@ Here is a non-exhaustive list of missing plugins in Natron. Some may be easy to 
 
 ### God Rays
 
-### Directional blur
-
-We could simply use the motion blur implemented in the tranform node: interpolate linearly between the identity transform and the current position. This could easily be integrated into ofxsTransform3x3.
-
 ### Frameblender
 
 ### Convolve
