@@ -56,7 +56,7 @@ Maybe we should start with the plugins implemented by ZArt first.
  
 ## ReGrain
 
-## Automatic matting without screen
+## Automatic image matting (without green/blue screen)
 
 <http://www.wisdom.weizmann.ac.il/~levina/papers/Matting-Levin-Lischinski-Weiss-PAMI.pdf>
 
@@ -71,6 +71,10 @@ KNN matting:
 
 For a comparison of matting methods:
 <http://www.alphamatting.com/>
+
+Available implementation(s): [vfx-matting](http://www.bytebucket.org/davll/vfx-matting)
+
+To solve the sparse linear system, one may use [CSparse](https://www.cise.ufl.edu/research/sparse/CSparse/) or any other sparse linear system solver with a compatible licence.
 
 ## Other plugins
 
