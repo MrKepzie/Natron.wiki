@@ -6,6 +6,12 @@ There are two main parts:
 
 # Natron host
 
+Natron heavily uses [Qt](http://qt-project.org/), both for GUI and threads management. Natron still uses Qt 4, because the [python bindings](http://qt-project.org/wiki/Category:LanguageBindings::PySide) are still not available in Qt5. We will do the transition as soon as they become available.
+
+The Natron code is split into two main parts: Engine and Gui.
+Engine manages the images, projects (including loading and saving), parameters, interface with OpenFX plugins (via the HostSupport library), and the rendering itself.
+Gui manages the graphical interfaces to all these things.
+
 ## Rotoscoping
 - Render all roto shapes using Cairo mesh patterns (mixing mesh patterns and paths creates aliasing artifacts in Cairo). Implement the method described in ["Surface parameterization of nonsimply connected planar Bézier regions" by Orest Shardt, Computer Aided Design 2012](http://arxiv.org/pdf/1005.2822).
 - Add freehand drawing tool, with the possibility of editing the freehand curve (the freehand curve is converted to a cubic b-spline first, using: Schneider, Philip J., "An Algorithm for Automatically Fitting Digitized Curves", Graphics Gems, p. 612-626 [FitCurves.c](http://tog.acm.org/resources/GraphicsGems/gems/FitCurves.c)
@@ -20,6 +26,14 @@ There are two main parts:
 
 # OpenFX plugins
 
+An OpenFX plugin is usually a few hundred lines of code and follows the same global pattern.
+
+There are several documentation resources available:
+- The [OpenFX programming guide](https://github.com/ofxa/openfx/blob/master/Guide/Doc/ofxProgrammingGuide.adoc) by Bruno Nicoletti
+- The [OpenFX plugin programming guide](https://github.com/MrKepzie/Natron/wiki/OpenFX-plugin-programming-guide-%28C-and-CPP%29) by Alexandre Gauthier
+- Plugin examples using the [Support library](https://github.com/devernay/openfx/tree/master/Support/Plugins)
+- [The OFX Image Effect Plug-in API, 1.3, Programming Reference](http://openeffects.org/documentation/reference/). (also available as a [single HTML page](http://openfx.sourceforge.net/Documentation/1.3/ofxProgrammingReference.html))
+ 
 ## State-of-the-art multiscale image sampler
 
 As of now, the image/texture samplers implemented in Natron do not take into account scaling or distortion effects. A consequence is that the transform nodes may produce aliasing artifacts when downscaling by a factor of 2 or more.
