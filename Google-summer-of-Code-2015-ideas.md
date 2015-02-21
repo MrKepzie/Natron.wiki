@@ -6,6 +6,9 @@ There are two main parts:
 
 # Natron host
 
+Github project:
+- https://github.com/MrKepzie/Natron
+
 Natron heavily uses [Qt](http://qt-project.org/), both for GUI and threads management. Natron still uses Qt 4, because the [python bindings](http://qt-project.org/wiki/Category:LanguageBindings::PySide) are still not available in Qt5. We will do the transition as soon as they become available.
 
 The Natron code is split into two main parts: Engine and Gui.
@@ -25,6 +28,14 @@ Gui manages the graphical interfaces to all these things.
 - Image analysis and picking can be improved by adding the possibility to draw a profile of the image values along a segment drawn by the user.
 
 # OpenFX plugins
+
+Github projects:
+- https://github.com/devernay/openfx (reference library and sample plugins, used as a submodule in all projects)
+- https://github.com/devernay/openfx-supportext (generic extensions to the support library, used by openfx-misc, openfx-io, openfx-opencv as a submodule)
+- https://github.com/devernay/openfx-misc (more than 60 general purpose plugins)
+- https://github.com/MrKepzie/openfx-io (readers and writers)
+- https://github.com/devernay/openfx-opencv (plugins using OpenCV)
+
 
 An OpenFX plugin is usually a few hundred lines of code and follows the same global pattern.
 
