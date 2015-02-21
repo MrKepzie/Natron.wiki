@@ -81,7 +81,7 @@ Maybe we should start with the plugins implemented by ZArt first.
  
 ## ReGrain
 
-## Automatic image matting (without green/blue screen)
+## Natural image matting (without green/blue screen)
 
 <http://www.wisdom.weizmann.ac.il/~levina/papers/Matting-Levin-Lischinski-Weiss-PAMI.pdf>
 
