@@ -107,6 +107,4 @@ Here is a non-exhaustive list of missing plugins in Natron. Some may be easy to 
 
 ### Text
 
-### Frameblender
-
 ### Convolve
