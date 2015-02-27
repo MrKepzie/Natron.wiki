@@ -101,6 +101,12 @@ Available implementation(s): [vfx-matting](http://www.bytebucket.org/davll/vfx-m
 
 To solve the sparse linear system, one may use [CSparse](https://www.cise.ufl.edu/research/sparse/CSparse/) or any other sparse linear system solver with a compatible licence.
 
+See also:
+- Z. Farbman, R. Fattal, D. Lischinski. [Diffusion maps for edge-aware image editing](https://www.researchgate.net/profile/Dani_Lischinski/publication/220183639_Diffusion_maps_for_edge-aware_image_editing/links/00b49524c4a9332da3000000.pdf), ACM Transactions on Graphics (TOG) 29 (6), 145
+- Kartic Subr, Sylvain Paris, Cyril Soler, Jan Kautz. [Accurate Binary Image Selection from
+Inaccurate User Input](https://hal.inria.fr/hal-00782232). Computer Graphics Forum, Wiley-Blackwell, 2013, 32 (2pt1), pp.41-50.
+
+
 ## Other plugins
 
 Here is a non-exhaustive list of missing plugins in Natron. Some may be easy to implement, some may be much harder.
@@ -108,3 +114,13 @@ Here is a non-exhaustive list of missing plugins in Natron. Some may be easy to 
 ### Text
 
 ### Convolve
+
+### LibRAW reader
+
+Can be ported from the TuttleOFX version
+
+### SeExpr plugin
+
+The TuttleOFX version is a good starting point, but there is still place for improvement.
+
+http://www.disneyanimation.com/technology/seexpr.html
