@@ -113,11 +113,33 @@ Here is a non-exhaustive list of missing plugins in Natron. Some may be easy to 
 
 ### Text
 
+With proper font selection
+
 ### Convolve
+
+Two inputs: Source and Filter, with optional mask. Using FFT.
 
 ### LibRAW reader
 
 Can be ported from the TuttleOFX version
+
+## FFmpeg writer
+
+The writer should be simpler to use, with a few useful presets:
+- Create XDCAM HD422 files in .mov or .mxf
+- Create XDCAM IMX/D-10 files in .mov or .mxf
+- Create AVID DNxHD files in .mov
+- Create DVCPROHD files in .mov or .mxf
+- Create ProRes 422 or 4444 files in .mov 
+
+References:
+- https://trac.ffmpeg.org/wiki/Encode/VFX , which unfortunately forgets about VC-3 / DNxHD
+- http://www.itbroadcastanddigitalcinema.com/ffmpeg_howto.html (only the "Encoding" part)
+- http://www.fallenempiredigital.com/blog/2013/02/28/avid-dnxhd-vs-apple-prores-vs-gopro-cineform-recompression-generation-loss/
+
+Issues:
+- https://github.com/MrKepzie/Natron/issues/126
+- https://github.com/MrKepzie/Natron/issues/478
 
 ### SeExpr plugin
 
