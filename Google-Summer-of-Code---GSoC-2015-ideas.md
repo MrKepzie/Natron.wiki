@@ -126,7 +126,9 @@ Can be ported from the TuttleOFX version
 Issue:
 - https://github.com/MrKepzie/Natron/issues/408
 
-## FFmpeg writer
+## FFmpeg reader/writer
+
+Maybe we should rewrite the plugins from scratch using https://github.com/mikrosimage/avTranscoder (see <https://github.com/tuttleofx/TuttleOFX/tree/develop/plugins/image/io/AudioVideo>)
 
 The writer should be simpler to use, with a few useful presets:
 - Create XDCAM HD422 files in .mov or .mxf
