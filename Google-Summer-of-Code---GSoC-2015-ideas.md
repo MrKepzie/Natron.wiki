@@ -121,6 +121,9 @@ Can be ported from the TuttleOFX version
 
 ### SeExpr plugin
 
-The TuttleOFX version is a good starting point, but there is still place for improvement.
-
 http://www.disneyanimation.com/technology/seexpr.html
+
+https://github.com/MrKepzie/Natron/issues/304
+https://github.com/tuttleofx/TuttleOFX/issues/355
+
+The TuttleOFX version is a good starting point, but there is still place for improvement (there is no access to the input image)
