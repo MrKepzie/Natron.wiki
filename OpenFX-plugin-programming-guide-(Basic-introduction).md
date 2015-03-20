@@ -9,7 +9,7 @@ This guide is intented for confirmed C++ developers who want to develop OpenFX p
 
 Note that the Natron fork is 100% compliant with the original repository and using this guide ensures that your plug-in(s) will work across all hosts.
 
-First off, the main official specification can be found right there http://openfx.sourceforge.net/Documentation/1.3/ofxProgrammingReference.html and should be followed very precisely when in case of doubt. This document is 100% true and answers almost all questions one might have. However this is a long document which can be quite hard to swallow the first time one has to read it.
+First off, the [main official specification](http://openfx.sourceforge.net/Documentation/1.3/ofxProgrammingReference.html) should be followed very precisely when in case of doubt. This document is 100% true and answers almost all questions one might have. However this is a long document which can be quite hard to swallow the first time one has to read it.
 
 
 I’ll skip all the details regarding packaging of OpenFX pug-ins and the philosophy and focus this document on the programming of OpenFX plug-ins using the Support layer.
@@ -38,12 +38,10 @@ The Examples directory contains OpenFX plug-in examples which were programmed us
 The Support folder contains a Plugins folder which contains other examples. These examples are on the other hand programmed using the Support layer.
 
 
-The Natron dev team has 2 separate repositories for its OpenFX plug-ins.
+The Natron dev team has 2 separate repositories for its OpenFX plug-ins:
 
-
-One is to handle all plug-ins which do input/output operations and rely on external libraries (such as OpenImageIO, OpenColorIO,FFMPEG,OpenEXR, etc…) and can be found here: https://github.com/MrKepzie/openfx-io
-
-The other one is for all other plug-ins which do image processing. They do not require linking to any other external library and are generally easier to compile and understand. The address of that repository is: https://github.com/devernay/openfx-misc
+- [openfx-io](https://github.com/MrKepzie/openfx-io) is to handle all plug-ins which do input/output operations and rely on external libraries (such as OpenImageIO, OpenColorIO,FFMPEG,OpenEXR, etc…).
+- [openfx-misc](https://github.com/devernay/openfx-misc) is for all other plug-ins which do image processing. They do not require linking to any other external library and are generally easier to compile and understand.
 
 
 Depending on what kind of plug-in you implement you should base your work upon one of the 2 repositories above as they contain “state of the art” OpenFX plug-ins. They use the OpenFX API as one should do.
