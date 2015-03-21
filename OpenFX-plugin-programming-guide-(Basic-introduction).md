@@ -12,7 +12,7 @@ Note that the Natron fork is 100% compliant with the original repository and usi
 First off, the [main official specification](http://openfx.sourceforge.net/Documentation/1.3/ofxProgrammingReference.html) should be followed very precisely when in case of doubt. This document is 100% true and answers almost all questions one might have. However this is a long document which can be quite hard to swallow the first time one has to read it.
 
 
-I’ll skip all the details regarding packaging of OpenFX pug-ins and the philosophy and focus this document on the programming of OpenFX plug-ins using the Support layer.
+I’ll skip all the details regarding packaging of OpenFX pug-ins and the philosophy and focus this document on the programming of OpenFX plug-ins using the Support layer. For an extensive explanation of the details of how the bundle should be setup, please refer to ["Packaging OFX Plug-ins"](http://openfx.sourceforge.net/Documentation/1.3/ofxProgrammingReference.html#id449875) in the official OFX specification.
 
 # What is the Support layer?
 
@@ -53,29 +53,6 @@ Note that originally, Readers and Writers are not part of the OpenFX standard, a
 
 If on the other hand you were to write an image processing plug-in, I suggest you fork the openfx-misc repository and look at the plug-ins inside as examples. The Crop and Invert plug-ins are trivial plug-ins which should give you a fair understanding on how OpenFX works.
 
-
-
-Architecture of a plug-in
-
-
-A plug-in is a folder on Windows/Linux and a bundle on MacOSX which can be represented as follows:
-
-```
-MyPlugin.ofx.bundle/
-    Contents/
-        Win32/
-            MyPlugin.ofx
-        Win64/
-            MyPlugin.ofx
-        Resource/
-            MyPlugin.svg
-```
-
-The .ofx is just a .so on Linux, a .dylib on MacOSX and a .dll on Windows whose extension has been renamed to .ofx.
-
-For an extensive explanation of the details of how the bundle should be setup, please refer to
-
-http://openfx.sourceforge.net/Documentation/1.3/ofxProgrammingReference.html#id449875
 
 
 Communication between the host and a plug-in
