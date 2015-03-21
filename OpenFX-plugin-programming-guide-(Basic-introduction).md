@@ -5,9 +5,7 @@
 ## Introduction
 
 
-This guide is intented for confirmed C++ developers who want to develop OpenFX plug-ins using the Natron fork of the OpenFX standard: https://github.com/devernay/openfx.
-
-Note that the Natron fork is 100% compliant with the original repository and using this guide ensures that your plug-in(s) will work across all hosts.
+This guide is intented for confirmed C++ developers who want to develop OpenFX plug-ins using the [Natron fork of the OpenFX standard](https://github.com/devernay/openfx). Note that this fork is 100% compliant with the original repository and using this guide ensures that your plug-in(s) will work across all hosts.
 
 First off, the [main official specification](http://openfx.sourceforge.net/Documentation/1.3/ofxProgrammingReference.html) should be followed very precisely when in case of doubt. This document is 100% true and answers almost all questions one might have. However this is a long document which can be quite hard to swallow the first time one has to read it.
 
@@ -32,11 +30,10 @@ The official repository of the OpenFX association can be found here: https://git
 The repository the Natron dev team maintains can be found here: https://github.com/devernay/openfx
 
 
-On this repository you will find the 2 layers mentioned above in separate folders with their respective names.
+On this repository you will find the 2 layers mentioned above in separate folders with their respective names:
 
-The Examples directory contains OpenFX plug-in examples which were programmed using directly the C API (thus not using the Support layer).
-
-The Support folder contains a Plugins folder which contains other examples. These examples are on the other hand programmed using the Support layer.
+- The _Examples_ directory contains OpenFX plug-in examples which were programmed using directly the C API (thus not using the Support layer).
+- The _Support_ folder contains a _Plugins_ folder which contains other examples. These examples are on the other hand programmed using the Support layer.
 
 
 The Natron dev team has 2 separate repositories for its OpenFX plug-ins:
