@@ -2,7 +2,7 @@
 - Refined with Pierre Jasmin notes on 02/07/2014
 
 
-# Introduction
+## Introduction
 
 
 This guide is intented for confirmed C++ developers who want to develop OpenFX plug-ins using the Natron fork of the OpenFX standard: https://github.com/devernay/openfx.
@@ -14,7 +14,8 @@ First off, the [main official specification](http://openfx.sourceforge.net/Docum
 
 I’ll skip all the details regarding packaging of OpenFX pug-ins and the philosophy and focus this document on the programming of OpenFX plug-ins using the Support layer. For an extensive explanation of the details of how the bundle should be setup, please refer to ["Packaging OFX Plug-ins"](http://openfx.sourceforge.net/Documentation/1.3/ofxProgrammingReference.html#id449875) in the official OFX specification.
 
-# What is the Support layer?
+
+## What is the Support layer?
 
 
 OpenFX is in under the hood just a protocol for a plug-in and a host application to help communicate.
@@ -54,8 +55,7 @@ Note that originally, Readers and Writers are not part of the OpenFX standard, a
 If on the other hand you were to write an image processing plug-in, I suggest you fork the openfx-misc repository and look at the plug-ins inside as examples. The Crop and Invert plug-ins are trivial plug-ins which should give you a fair understanding on how OpenFX works.
 
 
-
-Communication between the host and a plug-in
+## Communication between the host and a plug-in
 
 
 Each plug-in can be instantiated in different context by an application depending on its use.
