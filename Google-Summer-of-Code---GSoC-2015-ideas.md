@@ -27,6 +27,10 @@ Gui manages the graphical interfaces to all these things.
 - Natron would benefit from vectorscope and waveform displays to complement the Histogram display.
 - Image analysis and picking can be improved by adding the possibility to draw a profile of the image values along a segment drawn by the user.
 
+## Color selecting dialog/widget
+
+- We need better color selection dialog (and widgets) than the platform-native one. For example, we need to be able to select negative values.
+
 # OpenFX plugins
 
 Github projects:
@@ -60,6 +64,20 @@ Corresponding Nuke nodes: Oflow, Kronos, Vectorblur, GridWarp, SplineMorph, Lens
 ## Zdefocus
 
 The goal of depth-dependent defocus is, given a depth image and a all-in-focus color image, to blur each piel in the color image depending on its depth. Many algorithms are available in the litterature have been proposed, but some of them produced coarse approximations of the result. The implementation in Natron should at least handle correctly occlusions by foreground objects.
+
+## Add multiplane support to plugins that do geometric transforms
+
+The same transform should be applied on all planes.
+
+Many nodes from the "Transform" group are affected:
+- AdjustRoD
+- CornerPin
+- Crop
+- IDistort/STmap/LensDistortion
+- Resize
+- Transform
+- Position
+- Mirror
 
 ## G'MIC meta-plugin
 
@@ -132,15 +150,4 @@ References:
 Issues:
 - https://github.com/MrKepzie/Natron/issues/126
 - https://github.com/MrKepzie/Natron/issues/478
-
-### SeExpr plugin
-
-http://www.disneyanimation.com/technology/seexpr.html
-
-The TuttleOFX version is a good starting point, but there is still place for improvement (there is no access to the input image)
-
-Issues:
-- https://github.com/MrKepzie/Natron/issues/304
-- https://github.com/tuttleofx/TuttleOFX/issues/355
-
 
