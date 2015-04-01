@@ -104,7 +104,11 @@ For a comparison of matting methods:
 
 Available implementation(s): [vfx-matting](http://www.bytebucket.org/davll/vfx-matting)
 
-To solve the sparse linear system, one may use [CSparse](https://www.cise.ufl.edu/research/sparse/CSparse/) or any other sparse linear system solver with a compatible licence.
+This implementation may either use CImg or OpenCV  (but may also use neither), and may also use an external library such as [CSparse](https://www.cise.ufl.edu/research/sparse/CSparse/)  (or any other sparse linear system solver with a compatible licence) for sparse system solving.
+All pointers to OpenFX documentation and guides are given above on this page.
+The OpenFX plugin should take two inputs: an image containing the strokes/samples (e.g. red for foreground, green/blue for background, black for unclassified), and the image for which to compute the matte. On output, the alpha channel of the image is set to the matte.
+
+A CImg-based implementation would start from a fork of "openfx-misc", and an OpenCV-based implementation would start from a fork of "openfx-opencv".
 
 See also:
 - Z. Farbman, R. Fattal, D. Lischinski. [Diffusion maps for edge-aware image editing](https://www.researchgate.net/profile/Dani_Lischinski/publication/220183639_Diffusion_maps_for_edge-aware_image_editing/links/00b49524c4a9332da3000000.pdf), ACM Transactions on Graphics (TOG) 29 (6), 145
