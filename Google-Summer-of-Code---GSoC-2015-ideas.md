@@ -45,7 +45,7 @@ An OpenFX plugin is usually a few hundred lines of code and follows the same glo
 
 There are several documentation resources available:
 - The [OpenFX programming guide](https://github.com/ofxa/openfx/blob/master/Guide/Doc/ofxProgrammingGuide.adoc) by Bruno Nicoletti
-- The [OpenFX plugin programming guide](https://github.com/MrKepzie/Natron/wiki/OpenFX-plugin-programming-guide-%28C-and-CPP%29) by Alexandre Gauthier
+- The [OpenFX plugin programming guide](https://github.com/MrKepzie/Natron/wiki/OpenFX-plugin-programming-guide-(Basic-introduction)) by Alexandre Gauthier
 - Plugin examples using the [Support library](https://github.com/devernay/openfx/tree/master/Support/Plugins)
 - [The OFX Image Effect Plug-in API, 1.3, Programming Reference](http://openeffects.org/documentation/reference/). (also available as a [single HTML page](http://openfx.sourceforge.net/Documentation/1.3/ofxProgrammingReference.html))
 
