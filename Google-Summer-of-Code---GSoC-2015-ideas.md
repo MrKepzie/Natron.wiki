@@ -120,9 +120,19 @@ See also:
 Inaccurate User Input](https://hal.inria.fr/hal-00782232). Computer Graphics Forum, Wiley-Blackwell, 2013, 32 (2pt1), pp.41-50.
 
 
-## Other plugins
+## SlitScan
 
-Here is a non-exhaustive list of missing plugins in Natron. Some may be easy to implement, some may be much harder.
+A node that applies a per-pixel time offset. Historical reference: invented by Douglas Trumbull for 2001 (see [video](https://vimeo.com/41747091)). For an example, see [this video by Adrien M / Claire B](http://www.thisiscolossal.com/2012/11/totally-bizarre-experimental-video-explores-slit-scanning/).
+
+The default time map is a linear function of y (as in the original slitscan), which is 0 at the top and 1 at the bottom of the image, but there can be an optionnal single-channel "TimeMap" input.
+
+This plugin requires to render many frames on input, which may fill up the host cache, but if more than 4 frames required on input, Natron renders them on-demand, rather than pre-caching them (see [@39d9960](https://github.com/MrKepzie/Natron/commit/39d99601a61bb4a03e8523e539f646a96528747a)). Time offsets that "fall between" frames should either be mapped to the nearest frame (shutter=0), or averaged over several frames (shutter=1 corresponds to linear interpolation, higher shutter may blend more than two frames).
+
+The parameters are:
+* offset for the TimeMap (default = -0.5)
+* gain for the TimeMap (default = 10)
+* absolute, a boolean indicating that the time map gives absolute frames rather than relative frames
+* frame range, only if TimeMap is connected, because the frame range cannot be guessed without looking at the image (default = -5..5). If "absolute" is checked, this frame range is absolute, else it's relative.
 
 ## FFmpeg reader/writer enhancements
 
