@@ -59,6 +59,8 @@ Two inputs: Source and Filter, with optional mask.
 
 We need basic basic lens aperture generators for Bokeh effects (circle, blades, with or without chromatic aberration, etc.). They can be combined with Convolve to get a Defocus effect.
 
+The Flare node in Nuke does that, and a lot more.
+
 ## Zdefocus
 
 The goal of depth-dependent defocus is, given a depth image and a all-in-focus color image, to blur each pixel in the color image depending on its depth. Many algorithms are available in the litterature have been proposed, but some of them produced coarse approximations of the result. The implementation in Natron should at least handle correctly occlusions by foreground objects.
