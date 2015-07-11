@@ -16,12 +16,12 @@ Engine manages the images, projects (including loading and saving), parameters, 
 Gui manages the graphical interfaces to all these things.
 
 ## Rotoscoping
-- Render all roto shapes using Cairo mesh patterns (mixing mesh patterns and paths creates aliasing artifacts in Cairo). Implement the method described in ["Surface parameterization of nonsimply connected planar Bézier regions" by Orest Shardt, Computer Aided Design 2012](http://arxiv.org/pdf/1005.2822).
-- Add freehand drawing tool, with the possibility of editing the freehand curve (the freehand curve is converted to a cubic b-spline first, using: Schneider, Philip J., "An Algorithm for Automatically Fitting Digitized Curves", Graphics Gems, p. 612-626 [FitCurves.c](http://tog.acm.org/resources/GraphicsGems/gems/FitCurves.c)
-- Add basic image editing tools: clone, blur, smear. The behaviour should be close to the RotoPaint node in Nuke, but the paths should be editable (see previous item).
+- **(almost done, still buggy)** Render all roto shapes using Cairo mesh patterns (mixing mesh patterns and paths creates aliasing artifacts in Cairo). Implement the method described in ["Surface parameterization of nonsimply connected planar Bézier regions" by Orest Shardt, Computer Aided Design 2012](http://arxiv.org/pdf/1005.2822).
+- **(done)** Add freehand drawing tool, with the possibility of editing the freehand curve (the freehand curve is converted to a cubic b-spline first, using: Schneider, Philip J., "An Algorithm for Automatically Fitting Digitized Curves", Graphics Gems, p. 612-626 [FitCurves.c](http://tog.acm.org/resources/GraphicsGems/gems/FitCurves.c)
+- **(done)** Add basic image editing tools: clone, blur, smear. The behaviour should be close to the RotoPaint node in Nuke, but the paths should be editable (see previous item).
 
 ## Curves editing
-- Curves consisting of many samples, such as tracking results or results from external algorithms, should be convertible to piecewise cubic curves for easier editing. Curves will be easier to edit if there are no cusp points at the junction (i.e. keyframes) between cubics (derivatives should be continuous). Several methods may be proposed and tested. Multi-dimensional parameters should share the same keyframes for all dimensions for easier editing.
+- Curves consisting of many samples, such as tracking results or results from external algorithms, or imported ascii data, should be convertible to piecewise cubic curves for easier editing. Curves will be easier to edit if there are no cusp points at the junction (i.e. keyframes) between cubics (derivatives should be continuous). Several methods may be proposed and tested. Multi-dimensional parameters should share the same keyframes for all dimensions for easier editing.
 
 ## Vectorscope, Waveform, Image analysis
 - Natron would benefit from vectorscope and waveform displays to complement the Histogram display.
@@ -49,7 +49,26 @@ There are several documentation resources available:
 - Plugin examples using the [Support library](https://github.com/devernay/openfx/tree/master/Support/Plugins)
 - [The OFX Image Effect Plug-in API, 1.3, Programming Reference](http://openeffects.org/documentation/reference/). (also available as a [single HTML page](http://openfx.sourceforge.net/Documentation/1.3/ofxProgrammingReference.html))
 
+## Convolve
+
+We need an FFT-based generic convolution node, preferably using fftw3.
+
+Two inputs: Source and Filter, with optional mask.
+
+## Lens aperture generators
+
+We need basic basic lens aperture generators for Bokeh effects (circle, blades, with or without chromatic aberration, etc.). They can be combined with Convolve to get a Defocus effect.
+
+## Zdefocus
+
+The goal of depth-dependent defocus is, given a depth image and a all-in-focus color image, to blur each pixel in the color image depending on its depth. Many algorithms are available in the litterature have been proposed, but some of them produced coarse approximations of the result. The implementation in Natron should at least handle correctly occlusions by foreground objects.
+We propose the following method:
+* extract "depth-slices" from the image, using the depth image. a depth slice is black and transparent everywhere except where the depth is within some range, where it is the original RGBA data.
+* blur each slice with the proper blur size (FFT-based convolution is necessary for a proper Bokeh effect). The in-focus slice is not blurred.
+* merge-over each slice, from the back to the from. That way, each blurred slice may occlude objects in the back.
+
 ## Retiming / Warping / Distortion / Motion blur / Shutter unrolling
+
 - All these functionalities require the same basic tool: given a displacement function D(x,y) defined at each pixel (x,y) in the image, giving the displacement in pixels to apply at that point, compute the displaced image (this is sometimes called "pushing pixels").
 Retiming uses the optical flow from and to the next image to compute an intermediate image by blending "pushed" images.
 - Warping uses a function which can be given by given by lens distortion, a low-resolution deformation grid, a spline function, etc., to push pixels.
@@ -61,23 +80,6 @@ Pixel pushing may be implemented by drawing a warped mesh. A triangular mesh ren
 
 Corresponding Nuke nodes: Oflow, Kronos, Vectorblur, GridWarp, SplineMorph, LensDistortion, RollingShutter...
 
-## Zdefocus
-
-The goal of depth-dependent defocus is, given a depth image and a all-in-focus color image, to blur each piel in the color image depending on its depth. Many algorithms are available in the litterature have been proposed, but some of them produced coarse approximations of the result. The implementation in Natron should at least handle correctly occlusions by foreground objects.
-
-## Add multiplane support to plugins that do geometric transforms
-
-The same transform should be applied on all planes.
-
-Many nodes from the "Transform" group are affected:
-- AdjustRoD
-- CornerPin
-- Crop
-- IDistort/STmap/LensDistortion
-- Resize
-- Transform
-- Position
-- Mirror
 
 ## G'MIC meta-plugin
 
@@ -120,26 +122,17 @@ Inaccurate User Input](https://hal.inria.fr/hal-00782232). Computer Graphics For
 
 Here is a non-exhaustive list of missing plugins in Natron. Some may be easy to implement, some may be much harder.
 
-### Text
+## FFmpeg reader/writer enhancements
 
-With proper font selection
+### Audio
 
-### Convolve
+We should have an AudioRead-like node to show the audio waveform in the curve editor, and play it when flipbooking.
 
-Two inputs: Source and Filter, with optional mask. Using FFT.
+We should be able to mux an audio track in an output video, either from an audio file, or from another video file. See the ffmpeg.c source in the ffmpeg distribution for hints on how to do it.
 
-### LibRAW reader
+### Presets
 
-Can be ported from the TuttleOFX version
-
-Issue:
-- https://github.com/MrKepzie/Natron/issues/408
-
-## FFmpeg reader/writer
-
-Maybe we should rewrite the plugins from scratch using https://github.com/mikrosimage/avTranscoder (see <https://github.com/tuttleofx/TuttleOFX/tree/develop/plugins/image/io/AudioVideo>)
-
-The writer should be simpler to use, with a few useful presets:
+**done** The writer should be simpler to use, with a few useful presets:
 - Create XDCAM HD422 files in .mov or .mxf
 - Create XDCAM IMX/D-10 files in .mov or .mxf
 - Create AVID DNxHD files in .mov
@@ -150,8 +143,4 @@ References:
 - https://trac.ffmpeg.org/wiki/Encode/VFX , which unfortunately forgets about VC-3 / DNxHD
 - http://www.itbroadcastanddigitalcinema.com/ffmpeg_howto.html (only the "Encoding" part)
 - http://www.fallenempiredigital.com/blog/2013/02/28/avid-dnxhd-vs-apple-prores-vs-gopro-cineform-recompression-generation-loss/
-
-Issues:
-- https://github.com/MrKepzie/Natron/issues/126
-- https://github.com/MrKepzie/Natron/issues/478
 
