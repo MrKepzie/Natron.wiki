@@ -1,4 +1,4 @@
-This page contains ideas for development projects to be part of Google Summer of Code 2015. 
+This page contains ideas for development projects to be part of Google Summer of Code. 
 
 There are two main parts:
 - things that have to be done in the main application (called the host), which require skills in Qt and C++.
@@ -17,8 +17,7 @@ Gui manages the graphical interfaces to all these things.
 
 ## Rotoscoping
 - **(almost done, still buggy)** Render all roto shapes using Cairo mesh patterns (mixing mesh patterns and paths creates aliasing artifacts in Cairo). Implement the method described in ["Surface parameterization of nonsimply connected planar Bézier regions" by Orest Shardt, Computer Aided Design 2012](http://arxiv.org/pdf/1005.2822).
-- **(done)** Add freehand drawing tool, with the possibility of editing the freehand curve (the freehand curve is converted to a cubic b-spline first, using: Schneider, Philip J., "An Algorithm for Automatically Fitting Digitized Curves", Graphics Gems, p. 612-626 [FitCurves.c](http://tog.acm.org/resources/GraphicsGems/gems/FitCurves.c)
-- **(done)** Add basic image editing tools: clone, blur, smear. The behaviour should be close to the RotoPaint node in Nuke, but the paths should be editable (see previous item).
+- Add the possibility of editing freehand curves in RotoPaint (the freehand curve is converted to a cubic b-spline first, using: Schneider, Philip J., "An Algorithm for Automatically Fitting Digitized Curves", Graphics Gems, p. 612-626 [FitCurves.c](http://tog.acm.org/resources/GraphicsGems/gems/FitCurves.c)
 
 ## Curves editing
 - Curves consisting of many samples, such as tracking results or results from external algorithms, or imported ascii data, should be convertible to piecewise cubic curves for easier editing. Curves will be easier to edit if there are no cusp points at the junction (i.e. keyframes) between cubics (derivatives should be continuous). Several methods may be proposed and tested. Multi-dimensional parameters should share the same keyframes for all dimensions for easier editing.
@@ -73,6 +72,7 @@ We propose the following method:
 
 - All these functionalities require the same basic tool: given a displacement function D(x,y) defined at each pixel (x,y) in the image, giving the displacement in pixels to apply at that point, compute the displaced image (this is sometimes called "pushing pixels").
 Retiming uses the optical flow from and to the next image to compute an intermediate image by blending "pushed" images.
+- Pushing can be implemented easily in OpenGL by mesh warping. Mesa3D can be used for software rendering when OpenGL is not available.
 - Warping uses a function which can be given by given by lens distortion, a low-resolution deformation grid, a spline function, etc., to push pixels.
 - Motion blur is obtained by blending the generated images obtained over a range of displacements corresponding to the shutter time. It could work either by generating a fixed number of images over the shutter period and blending them, or by using an adaptative algorithm (see how it is implemented in ofxsTransform3x3.cpp using Metropolis sampling).
 - Lens distortion and convertion from/to polar coordinates are easy to implement once these tools are available.
@@ -88,8 +88,6 @@ Corresponding Nuke nodes: Oflow, Kronos, Vectorblur, GridWarp, SplineMorph, Lens
 Work was started <https://github.com/MrKepzie/openfx-gmic> on writing a [G'MIC](http://gmic.eu/) meta-plugin, which should contain hundreds of plugins similar to what is available in GIMP's G'MIC plugin. There is also an interactive application with G'MIC, called ZArt, which implements a reduced number of effects.
 Maybe we should start with the plugins implemented by ZArt first.
  
-## ReGrain
-
 ## Natural image matting (without green/blue screen)
 
 <http://www.wisdom.weizmann.ac.il/~levina/papers/Matting-Levin-Lischinski-Weiss-PAMI.pdf>
