@@ -8,7 +8,9 @@ Some plugins carry kOfxParamTypeChoice parameters whose options depend on the pl
 * content of configuration files
 * system environment (e.g. a list of fonts)
 
-A general rule is to not use these parameters to store the actual option, but to use a secret "backup" parameter (usually a kOfxParamTypeString) to store the actual value.
+The problem is that, if the menu options are built from the environment at plugin creation or when connection clips, the numerical value stored in the kOfxParamTypeChoice is meaningless and may point to a completely different option value.
+
+A general rule is to *not* use these parameters to store the actual option, but to use a secret "backup" parameter (usually a kOfxParamTypeString) to store the actual value.
 
 That way, 
 
@@ -150,6 +152,6 @@ suites=OfxImageEffectSuite,OfxPropertySuite,OfxParameterSuite,OfxMemorySuite,Ofx
 ```
 
 - may give a fake hostName for plugins that don't officially support Natron, but sets an extra host property kNatronOfxHostIsNatron
-- the isidentity action may point to a frame on the output clip, which is useful for generators and readers
+- the isidentity action may point to a frame on the *output* clip (the spec only allows pointing to frames on the input clips), which is useful for generators, readers, and plugins that are not kOfxImageEffectFrameVarying at every frame.
 
 
