@@ -64,7 +64,7 @@ The Flare node in Nuke does that, and a lot more.
 
 The goal of depth-dependent defocus is, given a depth image and a all-in-focus color image, to blur each pixel in the color image depending on its depth. Many algorithms are available in the litterature have been proposed, but some of them produced coarse approximations of the result. The implementation in Natron should at least handle correctly occlusions by foreground objects.
 We propose the following method:
-* extract "depth-slices" from the image, using the depth image. a depth slice is black and transparent everywhere except where the depth is within some range, where it is the original RGBA data. changes in blur magnitude smaller than 10% are generally indiscriminable [[Mather and Smith 2002]](http://www.georgemather.com/PDF/MatherSmith2002.pdf).
+* extract "depth-slices" from the image, using the depth image. a depth slice is black and transparent everywhere except where the depth is within some range, where it is the original RGBA data. changes in blur magnitude smaller than 10% are generally indiscriminable [(Mather and Smith 2002)](http://www.georgemather.com/PDF/MatherSmith2002.pdf).
 * blur each slice with the proper blur size (FFT-based convolution is necessary for a proper Bokeh effect). The in-focus slice is not blurred.
 * merge-over each slice, from the back to the from. That way, each blurred slice may occlude objects in the back.
 
