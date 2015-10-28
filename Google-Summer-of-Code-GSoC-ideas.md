@@ -65,7 +65,7 @@ The Flare node in Nuke does that, and a lot more.
 The goal of depth-dependent defocus is, given a depth image and a all-in-focus color image, to blur each pixel in the color image depending on its depth. Many algorithms are available in the litterature have been proposed, but some of them produced coarse approximations of the result. The implementation in Natron should at least handle correctly occlusions by foreground objects.
 We propose the following method:
 * extract "depth-slices" from the image, using the depth image. a depth slice is black and transparent everywhere except where the depth is within some range, where it is the original RGBA data (it has to be premultiplied if input is unpremultiplied). If the value of stepBlend (see below) is not zero, one pixel may belong to two slices, with linear interpolation between slices.
-* the number of blur steps can be fixed, or may changes in blur magnitude smaller than 10% are generally indiscriminable [(Mather and Smith 2002)](http://www.georgemather.com/PDF/MatherSmith2002.pdf). This makes 2*log(10*3/2)/log(1.1) = 56 depth slices for a maximum size of 10.
+* the number of blur steps can be fixed, or may changes in blur magnitude smaller than 10% are generally indiscriminable [(Mather and Smith 2002)](http://www.georgemather.com/PDF/MatherSmith2002.pdf). This makes 2\*log(10\*3/2)/log(1.1) = 56 depth slices for a maximum size of 10.
 * in-focus slice: do not blur below blur_size=2/3 (corresponds to sigma=0.275 ~= sqrt(1/12), the variance of a uniform distribution over a pixel)
 * blur each slice with the proper blur size (FFT-based convolution is necessary for a proper Bokeh effect). The in-focus slice is not blurred.
 * if "occlusion" is checked: merge-over each slice, from the back to the from. That way, each blurred slice may occlude objects in the back.
@@ -113,11 +113,35 @@ Pixel pushing may be implemented by drawing a warped mesh. A triangular mesh ren
 Corresponding Nuke nodes: Oflow, Kronos, Vectorblur, GridWarp, SplineMorph, LensDistortion, RollingShutter...
 
 
+## Frei0r meta-plugin
+
+[frei0r](http://frei0r.dyne.org/) is a minimalist plugin suite for video effects.
+
+Encapsulation in OpenFX plugins should be easy, since the frei0r spec is very simple and close to what OpenFX requires.
+
+
 ## G'MIC meta-plugin
 
 Work was started <https://github.com/MrKepzie/openfx-gmic> on writing a [G'MIC](http://gmic.eu/) meta-plugin, which should contain hundreds of plugins similar to what is available in GIMP's G'MIC plugin. There is also an interactive application with G'MIC, called ZArt, which implements a reduced number of effects.
 Maybe we should start with the plugins implemented by ZArt first.
- 
+
+Also check out the work by Tobias Fleisher on bringing G'MIC to After Effects https://discuss.pixls.us/t/gmic-for-adobe-after-effects-and-premiere-pro/452
+
+
+## FFmpeg filters meta-plugin
+
+http://ffmpeg.org/ffmpeg-filters.html
+
+The problem is that parameters for these filters are not well specified, so creating OpenFX plugins for each filter probably requires a lot of manual work.
+
+
+## MLT meta-plugin
+
+[MLT](http://www.mltframework.org/) is a framework for audio/video editing.
+
+It has its own set of plugin, but many video plugins actually come from frei0r or FFmpeg.
+
+
 ## Natural image matting (without green/blue screen)
 
 <http://www.wisdom.weizmann.ac.il/~levina/papers/Matting-Levin-Lischinski-Weiss-PAMI.pdf>
