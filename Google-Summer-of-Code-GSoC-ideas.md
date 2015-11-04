@@ -100,6 +100,8 @@ Parameters:
 
 ## Retiming / Warping / Distortion / Motion blur / Shutter unrolling
 
+### Basic method
+
 - All these functionalities require the same basic tool: given a displacement function D(x,y) defined at each pixel (x,y) in the image, giving the displacement in pixels to apply at that point, compute the displaced image (this is sometimes called "pushing pixels").
 Retiming uses the optical flow from and to the next image to compute an intermediate image by blending "pushed" images.
 - Pushing can be implemented easily in OpenGL by mesh warping. Mesa3D can be used for software rendering when OpenGL is not available.
@@ -112,6 +114,18 @@ Pixel pushing may be implemented by drawing a warped mesh. A triangular mesh ren
 
 Corresponding Nuke nodes: Oflow, Kronos, Vectorblur, GridWarp, SplineMorph, LensDistortion, RollingShutter...
 
+### Advanded method
+
+[Moving gradients: a path-based method for plausible image interpolation](http://www.cs.columbia.edu/~belhumeur/journal/siggraph09.pdf)
+
+## PoissonMerge
+
+Another version of the Merge node could be used for [Poisson image editing](https://www.cs.jhu.edu/~misha/Fall07/Papers/Perez03.pdf):
+- instead of merging intensities, x and y gradients of A are merged using the same operator (e.g. over B)
+- the boundary of each merged area is extracted from connected components of the nonzero alpha values of A (the alpha of all border pixels of A is considered to be zero, so that there is always a boundary with a valid intensity in A)
+- the intensity inside each connected component is solved using Poisson blending
+
+- see also http://www.cs.berkeley.edu/~demmel/cs267/lecture24/lecture24.html http://www.ctralie.com/Teaching/PoissonImageEditing/ http://eric-yuan.me/poisson-blending/ http://eric-yuan.me/poisson-blending-2/
 
 ## Frei0r meta-plugin
 
