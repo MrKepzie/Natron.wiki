@@ -48,6 +48,29 @@ There are several documentation resources available:
 - Plugin examples using the [Support library](https://github.com/devernay/openfx/tree/master/Support/Plugins)
 - [The OFX Image Effect Plug-in API, 1.3, Programming Reference](http://openeffects.org/documentation/reference/). (also available as a [single HTML page](http://openfx.sourceforge.net/Documentation/1.3/ofxProgrammingReference.html))
 
+## The missing plugins
+
+This is a list of essential plugins that are missing from Natron. Some may be implementable as pyplugs, others as OpenFX plugins.
+
+### Channel
+- [Copy](http://opticalenquiry.com/nuke/index.php?title=Copy) (nothing more than a maskable Shuffle)
+
+### Color
+- [HueCorrect](http://opticalenquiry.com/nuke/index.php?title=HueCorrect)
+- [HueShift](http://opticalenquiry.com/nuke/index.php?title=HueShift)
+- [Sampler](http://opticalenquiry.com/nuke/index.php?title=Sampler) (additionally, sampling could be done along a given segment rather than on a horizontal scanline)
+
+### Filter
+- [Defocus](http://opticalenquiry.com/nuke/index.php?title=Defocus) (see also Convolve and Zdefocus below)
+- [Glow](http://opticalenquiry.com/nuke/index.php?title=Glow) (already available as a PyPlug from CoyHot)
+- [EdgeBlur](http://opticalenquiry.com/nuke/index.php?title=EdgeBlur)
+- [LightWrap] (see also [Nukepedia](http://www.nukepedia.com/gizmos/filter/bm_lightwrap), available as a PyPlug from CoyHot)
+
+### Merge
+- [AddMix](http://opticalenquiry.com/nuke/index.php?title=AddMix)
+- [KeyMix](http://opticalenquiry.com/nuke/index.php?title=KeyMix)
+- [LayerContactSheet](http://opticalenquiry.com/nuke/index.php?title=LayerContactSheet)
+
 ## Convolve
 
 We need an FFT-based generic convolution node, preferably using fftw3.
