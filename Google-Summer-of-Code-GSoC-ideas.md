@@ -64,12 +64,18 @@ This is a list of essential plugins that are missing from Natron. Some may be im
 - [Defocus](http://opticalenquiry.com/nuke/index.php?title=Defocus) (see also Convolve and Zdefocus below)
 - [Glow](http://opticalenquiry.com/nuke/index.php?title=Glow) (already available as a PyPlug from CoyHot)
 - [EdgeBlur](http://opticalenquiry.com/nuke/index.php?title=EdgeBlur)
-- [LightWrap](http://taukeke.com/2015/02/lightwrap-in-nuke/) (see [bm_LightWrap](http://www.nukepedia.com/gizmos/filter/bm_lightwrap), and also available as a PyPlug from CoyHot)
+
 
 ### Merge
 - [AddMix](http://opticalenquiry.com/nuke/index.php?title=AddMix)
 - [KeyMix](http://opticalenquiry.com/nuke/index.php?title=KeyMix)
 - [LayerContactSheet](http://opticalenquiry.com/nuke/index.php?title=LayerContactSheet)
+
+## Antialiasing
+
+A plugin to antialias computer-generated images.
+
+- [SMAA](http://iryoku.com/smaa/) , source code is available as DX and OpenGL shaders https://github.com/iryoku/smaa
 
 ## Convolve
 
