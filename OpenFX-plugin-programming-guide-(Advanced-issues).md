@@ -154,4 +154,43 @@ suites=OfxImageEffectSuite,OfxPropertySuite,OfxParameterSuite,OfxMemorySuite,Ofx
 - may give a fake hostName for plugins that don't officially support Natron, but sets an extra host property kNatronOfxHostIsNatron
 - the isidentity action may point to a frame on the *output* clip (the spec only allows pointing to frames on the input clips), which is useful for generators, readers, and plugins that are not kOfxImageEffectFrameVarying at every frame.
 
+### SGO MambaFX
 
+```
+OFX API version 1.3
+hostName=Mistika
+hostLabel=2.4.10 Beta
+versionMajor=6
+versionMinor=5
+versionMicro=0
+versionLabel=2.4.10 Beta
+hostIsBackground=false
+supportsOverlays=true
+supportsMultiResolution=true
+supportsTiles=false
+temporalClipAccess=true
+supportsMultipleClipDepths=true
+supportsMultipleClipPARs=false
+supportsSetableFrameRate=false
+supportsSetableFielding=false
+sequentialRender=0
+supportsStringAnimation=false
+supportsCustomInteract=true
+supportsChoiceAnimation=true
+supportsBooleanAnimation=true
+supportsCustomAnimation=false
+supportsParametricParameter=false
+supportsParametricAnimation=false
+supportsRenderQualityDraft=false
+nativeOrigin=eNativeOriginBottomLeft 
+maxParameters=0
+maxPages=0
+pageRowCount=0
+pageColumnCount=0
+supportedComponents=ePixelComponentRGBA, ePixelComponentAlpha
+supportedContexts=eContextGenerator, eContextFilter, eContextTransition, eContextGeneral, eContextRetimer
+supportedPixelDepths=eBitDepthUByte, eBitDepthUShort
+supportsProgressSuite=true
+supportsTimeLineSuite=false
+supportsMessageSuiteV2=true
+```
