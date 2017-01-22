@@ -272,23 +272,14 @@ First we define our clips. Your plug-in MUST have an output clip. Then depending
 
 The input clips in Natron are seen from left to right in reverse order of the one you declared your clips. That is if you define your clip “MyInput1″ and “MyInput2″ in that order, Natron would then instantiate the node this way:
 
-
     MyInput2    MyInput1
-
-        \ /
-
-\ /
-
-—————————-
-
-| |
-
-| MyEffect |
-
-| |
-
-—————————-
-
+        \          /
+         \        /
+        ┌——————————┐
+        │          │
+        │ MyEffect │
+        │          │
+        └——————————┘
 
 If you’re in the general context or paint context your effect can then also have a mask clip. Generally the mask is a clip that only supports alpha images. Don’t forget to specify whether a clip is optional or not (an optional clip is then not mandatory to render) and to define which components your clip support.
 
