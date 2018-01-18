@@ -63,13 +63,9 @@ This is a list of essential plugins that are missing from Natron. Some may be im
 ### Filter
 - [Defocus](http://opticalenquiry.com/nuke/index.php?title=Defocus) (see also Convolve and Zdefocus below)
 - [Glow](http://opticalenquiry.com/nuke/index.php?title=Glow) (already available as a PyPlug from CoyHot)
-- [EdgeBlur](http://opticalenquiry.com/nuke/index.php?title=EdgeBlur)
-
 
 ### Merge
 - [AddMix](http://opticalenquiry.com/nuke/index.php?title=AddMix)
-- [KeyMix](http://opticalenquiry.com/nuke/index.php?title=KeyMix)
-- [LayerContactSheet](http://opticalenquiry.com/nuke/index.php?title=LayerContactSheet)
 
 ## Antialiasing
 
